@@ -2128,15 +2128,7 @@ const PAGES = {
       "what": "Based on Dr. Ingrid Waldron's book, this documentary visits Black and Mi'kmaw communities in Nova Scotia living near dumps, mills and pipelines.",
       "link": "It puts faces and places to the lesson's Canadian examples, including Dr. Waldron herself."
      },
-     {
-      "type": "fun",
-      "title": "Roots: The Saga of an American Family",
-      "by": "Alex Haley · novel, 1976",
-      "tease": "The original ancestry search, long before DNA kits.",
-      "what": "Haley traced his family back through slavery to an ancestor, Kunta Kinte, taken from West Africa. The book and the TV series that followed made millions of people want to find their roots.",
-      "link": "It shows why ancestry matters so much to people whose family histories were broken by slavery, which helps explain the DNA testing boom in the lesson."
-     },
-     {
+      {
       "type": "fun",
       "title": "Dumping in Dixie: Race, Class, and Environmental Quality",
       "by": "Robert D. Bullard · Westview Press, 1990",
@@ -2704,10 +2696,12 @@ const MEDIA = {
  },
  "Dumping in Dixie: Race, Class, and Environmental Quality": {
   "genre": "Nonfiction · Environmental justice",
+    "note": {"kind":"mine","text":"This made me think about how easy it is to call a decision practical when you’re far enough away from the consequences. If my city picked a neighbourhood I rarely visit for a new waste facility, would I ask as many questions as I would if it were going up near my home? I’m also curious what ends up counting as a “cost” in those decisions. The city can put a number on the price of the land, but who gets to put a number on what the people living nearby are being asked to give up?"},
   "book": true
  },
  "The Social Life of DNA": {
   "genre": "Nonfiction · Science · Sociology",
+    "note": {"kind":"fact","label":"✎ A BOOK FACT","text":"One case in this book follows New York City’s African Burial Ground. Nelson looks at how genetic research became part of a much bigger question about who gets to interpret the lives of the people buried there and decide how they’re remembered."},
   "book": true
  },
  "The Equity Myth: Racialization and Indigeneity at Canadian Universities": {
@@ -2866,7 +2860,7 @@ const REFS = {
  "10": [
   "Bullard, R. D. (1990). <i>Dumping in Dixie: Race, class, and environmental quality</i>. Westview Press. <a href=\"https://www.routledge.com/Dumping-In-Dixie-Race-Class-And-Environmental-Quality-Third-Edition/Bullard/p/book/9780813367927\" target=\"_blank\" rel=\"noopener\">https://www.routledge.com/Dumping-In-Dixie-Race-Class-And-Environmental-Quality-Third-Edition/Bullard/p/book/9780813367927</a>",
   "Funes, Y. (2023, September 19). The father of environmental justice exposes the geography of inequity. <i>Scientific American</i>. <a href=\"https://www.scientificamerican.com/article/the-father-of-environmental-justice-exposes-the-geography-of-inequity/\" target=\"_blank\" rel=\"noopener\">https://www.scientificamerican.com/article/the-father-of-environmental-justice-exposes-the-geography-of-inequity/</a>",
-  "Haley, A. (1976). <i>Roots: The saga of an American family</i>. Doubleday.",
+  
   "Law, S. (2024, May 23). Mercury poisoning near Grassy Narrows First Nation worsened by industrial pollution, study suggests. <i>CBC News</i>. <a href=\"https://www.cbc.ca/news/canada/thunder-bay/grassy-narrows-first-nation-methylmercury-study-1.7211750\" target=\"_blank\" rel=\"noopener\">https://www.cbc.ca/news/canada/thunder-bay/grassy-narrows-first-nation-methylmercury-study-1.7211750</a>",
   "<i>National Strategy Respecting Environmental Racism and Environmental Justice Act</i>, S.C. 2024, c. 11. <a href=\"https://laws-lois.justice.gc.ca/eng/acts/n-16.85/FullText.html\" target=\"_blank\" rel=\"noopener\">https://laws-lois.justice.gc.ca/eng/acts/n-16.85/FullText.html</a>",
   "Nelson, A. (2016). <i>The social life of DNA: Race, reparations, and reconciliation after the genome</i>. Beacon Press.",
@@ -3209,7 +3203,7 @@ const REFS = {
       return `<article class="radio"><div class="screen">${M.yt ? yt(M.yt) : ''}</div><div><small>ON THE RADIO · ${by.split('·').slice(1).join('·').trim().toUpperCase()}</small><div class="label">${f.title}</div>${M.genre ? `<span class="genre">${M.genre}</span>` : ''}<p>${f.what}</p>${why(f)}<p class="links">${screenLinks(f, M).join(' · ')}</p></div></article>`;
     const author = by.split('·')[0].trim();
     const links = [A(`https://www.goodreads.com/search?q=${encodeURIComponent(f.title + ' ' + author)}`, 'Goodreads'), M.imdb && A(`https://www.imdb.com/title/${M.imdb}/`, 'IMDb (screen version)'), M.yt && A(`https://www.youtube.com/watch?v=${M.yt}`, 'trailer'), f.url && A(f.url, 'more info')].filter(Boolean);
-    const note = M.note ? `<div class="sticky ${M.note.kind}"><b>${M.note.kind === 'mine' ? '✎ A NOTE FROM ME' : '✎ WHAT READERS OFTEN SAY'}</b><p>${M.note.text}</p></div>` : '';
+    const note = M.note ? `<div class="sticky ${M.note.kind}"><b>${M.note.label || (M.note.kind === 'mine' ? '✎ A NOTE FROM ME' : '✎ WHAT READERS OFTEN SAY')}</b><p>${M.note.text}</p></div>` : '';
     return `<div class="bookset pop"><div class="cover c${coverN++ % 5}"><div><h3>${f.title}</h3><p>${author}</p></div><div>${M.genre ? `<span class="genre">${M.genre}</span>` : ''}</div></div><div class="stack"><div class="libcard"><div class="due"><span>LIBRARY CARD</span><span>DUE: WHENEVER ✧</span></div><p>${f.what}</p>${why(f)}<p class="links">${links.join(' · ')}</p></div>${note}</div></div>`;
   }
   const readKind = r => { const b = esc(r.by); return /press|publishing|\bbook\b|novel|memoir/i.test(b) ? 'Book · Nonfiction' : /report|commission|statement|charter|strategy|association|center|centre|council/i.test(b) ? 'Report · Statement' : 'Article · Journalism'; };

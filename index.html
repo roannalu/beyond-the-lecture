@@ -306,7 +306,7 @@ img{display:block;max-width:100%}
 .pcb .msg .more b{font-size:10.5px}
 .pcb .msg .links{font-family:var(--type);font-size:12.5px}
 .pcb .divide{background:repeating-linear-gradient(#cdbb9c 0 10px,transparent 10px 15px)}
-.pcb .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0}
+.pcb .pside{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0}
 .stamp2{width:104px;padding:7px;background:#fff;rotate:4deg;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));
   -webkit-mask:radial-gradient(circle 3.4px,transparent 97%,#000) -3.4px -3.4px/10px 10px;mask:radial-gradient(circle 3.4px,transparent 97%,#000) -3.4px -3.4px/10px 10px}
 .stamp2>div{background:var(--sb);aspect-ratio:4/5;display:grid;grid-template-rows:1fr auto;place-items:center;padding:6px 4px 4px;border:1px solid rgba(61,42,48,.15)}
@@ -321,7 +321,7 @@ img{display:block;max-width:100%}
 @media (max-width:700px){
   .pcb{grid-template-columns:minmax(0,1fr);rotate:0deg!important;padding:18px 16px}
   .pcb .divide{height:2px;background:repeating-linear-gradient(90deg,#cdbb9c 0 10px,transparent 10px 15px)}
-  .pcb .side{order:-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .pcb .pside{order:-1;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}
   .pcb .divide{order:0}
   .pmark{margin:0;width:104px;height:104px}
   .addr{display:none}
@@ -1406,7 +1406,7 @@ const REFS = {"2": ["American Association of Biological Anthropologists. (2019).
     return `<article class="stop pop"><div class="pcb">
       <div class="msg"><h3>${c.title}</h3><p class="who">${c.by}</p><p>${c.what}</p>${why(c)}<p class="links">${ext(c.url)}</p></div>
       <div class="divide" aria-hidden="true"></div>
-      <div class="side">
+      <div class="pside">
         <div class="stamp2" style="--sb:${bg}"><div><img src="${IMG[img]}" alt=""><b>${years || '✧'}</b></div></div>
         <div class="pmark"><span>${pmPlace}</span><em>${years}</em></div>
         <div class="addr" aria-hidden="true"><span>to: a curious reader</span><span>ANTHRO 2278A</span><span>London, Ontario</span></div>

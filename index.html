@@ -481,14 +481,14 @@ button.tv{background:none;border:0;padding:0;cursor:pointer;font:inherit}
 /* ===== THINK ===== */
 .think{background:linear-gradient(180deg,var(--paper),var(--powder) 45%,#c9c3dd);padding-bottom:150px}
 .think .inner{text-align:center}
-.letterbox{position:relative;width:min(420px,100%);margin:40px auto 0}
-.letterbox summary{list-style:none;cursor:pointer;position:relative}
+.letterbox{position:relative;width:min(680px,100%);margin:40px auto 0}
+.letterbox summary{list-style:none;cursor:pointer;position:relative;width:min(420px,100%);margin-inline:auto}
 .letterbox summary::-webkit-details-marker{display:none}
 .letterbox .env{width:100%;filter:drop-shadow(0 14px 24px rgba(61,42,48,.28));transition:transform .4s}
 .letterbox summary:hover .env{transform:rotate(-2deg) scale(1.02)}
 .letterbox .seal{position:absolute;left:50%;top:44%;width:150px;translate:-50% -50%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .letterbox .hint{position:absolute;left:0;right:0;bottom:-40px;font-family:var(--hand);font-size:28px}
-.letter{position:relative;text-align:left;background:#fffdf7;margin:60px auto 0;max-width:560px;padding:30px 30px 24px;rotate:-1deg;box-shadow:0 10px 24px rgba(61,42,48,.2);background-image:repeating-linear-gradient(transparent 0 33px,#ecdfe2 33px 34px)}
+.letter{position:relative;text-align:left;background:#fffdf7;margin:60px auto 0;max-width:680px;padding:30px clamp(16px,4vw,34px) 24px;rotate:-1deg;box-shadow:0 10px 24px rgba(61,42,48,.2);background-image:repeating-linear-gradient(transparent 0 33px,#ecdfe2 33px 34px)}
 .letter p,.letter ol{font-family:var(--hand);font-size:26px;line-height:34px;margin:0}
 .letter ol{padding-left:1.2em}
 .letter ol > li{padding-inline-start:6px}

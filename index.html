@@ -2208,7 +2208,7 @@ const REFS = {
         <figure class="wquote"><blockquote>“Whatever affects one directly, affects all indirectly.”</blockquote><figcaption>Martin Luther King Jr., <i>Letter from Birmingham Jail</i>, 1963</figcaption></figure>
         <p>So as you scroll, I hope you will do more than read and actually play with the pages by flipping the tarot cards, following the postcards through time, watching a trailer and opening the letter waiting at the end of each lesson. My hope is that you leave with a longer list of things you want to read and watch than when you arrived, along with a few new reasons to care about these issues.</p>
         <p>Most of all, I hope you enjoy it and have fun, so put on some lofi music and take your time scrolling through!</p>
-        <div class="lofi"><button type="button" aria-expanded="false"><span class="spin" aria-hidden="true"></span><span class="lbl">press play for lofi</span></button><div class="box" hidden></div><small>music: <a href="https://www.youtube.com/watch?v=jfKfPfyJRdk" target="_blank" rel="noopener">lofi hip hop radio, Lofi Girl on YouTube ↗</a></small></div>
+        <div class="lofi"><button type="button" aria-expanded="false"><span class="spin" aria-hidden="true"></span><span class="lbl">press play for some music</span></button><div class="box" hidden></div><small>music: <a href="https://www.youtube.com/watch?v=_HvIkyzos3Y" target="_blank" rel="noopener">Cozy Jazz in Quiet Reading Ambience, Cozy Indoor Jazz on YouTube ↗</a></small></div>
         <p class="wsign">~ Roanna</p>
       </article></div>
     </section>
@@ -2226,8 +2226,8 @@ const REFS = {
     const lf = view.querySelector('.lofi');
     if (lf) lf.querySelector('button').addEventListener('click', () => {
       const box = lf.querySelector('.box'), b = lf.querySelector('button'), on = box.hidden;
-      box.hidden = !on; box.innerHTML = on ? '<iframe src="https://www.youtube-nocookie.com/embed/jfKfPfyJRdk?autoplay=1" title="Lofi music player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>' : '';
-      lf.classList.toggle('on', on); b.setAttribute('aria-expanded', on); b.querySelector('.lbl').textContent = on ? 'pause the music' : 'press play for lofi';
+      box.hidden = !on; box.innerHTML = on ? '<iframe src="https://www.youtube-nocookie.com/embed/_HvIkyzos3Y?autoplay=1&rel=0" title="Music player" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' : '';
+      lf.classList.toggle('on', on); b.setAttribute('aria-expanded', on); b.querySelector('.lbl').textContent = on ? 'pause the music' : 'press play for some music';
     });
   }
 

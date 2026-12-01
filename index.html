@@ -527,7 +527,7 @@ footer li{word-break:break-all}
 <footer>
   Made with care by Roanna for ANTHRO 2278A · Fall 2026
   <details><summary>image &amp; video credits</summary>
-    <h4>Photos</h4><p>Newspaper photos come from Wikimedia Commons and are public domain or Creative Commons licensed. Each one is also credited under the photo.</p><ul id="photocredits"></ul>
+    <h4>Photos</h4><p>Each newspaper photo is credited below and under the photo.</p><ul id="photocredits"></ul>
     <h4>Videos</h4><p>Trailers and talks are embedded from YouTube. All rights belong to their studios, distributors and speakers.</p><ul id="vidcredits"></ul>
     <h4>Stickers &amp; decorations</h4><p>From Pinterest pins saved to my "anthro inspo" board. Original creators to be credited here:</p>
     <ol><li>https://www.pinterest.com/pin/586382814029104343/</li><li>https://www.pinterest.com/pin/586382814029104340/</li><li>https://www.pinterest.com/pin/586382814029104332/</li><li>https://www.pinterest.com/pin/586382814029104328/</li><li>https://www.pinterest.com/pin/586382814029104316/</li><li>https://www.pinterest.com/pin/586382814029104303/</li><li>https://www.pinterest.com/pin/586382814029101381/</li><li>https://www.pinterest.com/pin/586382814029101379/</li><li>https://www.pinterest.com/pin/586382814029101375/</li><li>https://www.pinterest.com/pin/586382814029101374/</li><li>https://www.pinterest.com/pin/586382814029101373/</li><li>https://www.pinterest.com/pin/586382814029101371/</li><li>https://www.pinterest.com/pin/586382814029101368/</li><li>https://www.pinterest.com/pin/586382814029101357/</li><li>https://www.pinterest.com/pin/586382814029101353/</li><li>https://www.pinterest.com/pin/586382814029101348/</li><li>https://www.pinterest.com/pin/586382814029101336/</li></ol>
@@ -2717,10 +2717,10 @@ const NEWSIMG = {
   "page": "https://commons.wikimedia.org/wiki/File:Samuel_George_Morton_portrait.jpg"
  },
  "4": {
-  "img": "n4",
-  "alt": "Geneticist Adam Rutherford speaking at QED, 2013",
-  "credit": "Zooterkin · CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Adam_Rutherford_at_QEDCon_2013.jpg"
+  "img": "https://www.ucl.ac.uk/news/sites/news/files/styles/marketing_hero_xl/public/adam_rutherford_0.jpg.jpg?itok=tEnnqLNs",
+  "alt": "Geneticist Adam Rutherford speaking at a podium",
+  "credit": "UCL News",
+  "page": "https://www.ucl.ac.uk/news/2025/mar/commentary-geneticist-i-will-not-mourn-23andme-and-its-jumble-useless-health-information"
  },
  "5": {
   "img": "n5",
@@ -3029,7 +3029,7 @@ const REFS = {
             <div class="kicker">Articles · front page</div>
             <h3>${a.title}</h3>
             <p class="by">${a.by}</p><div class="genre">${readKind(a)}</div>${rt(a)}
-            ${NI ? `<figure class="photo"><span class="washi sg"></span><img src="${IMG[NI.img]}" alt="${NI.alt}"><figcaption>${a.tease}<small class="credit">Pictured: ${NI.alt}.<br>Photo: <a href="${NI.page}" target="_blank" rel="noopener">${NI.credit}, via Wikimedia Commons</a></small></figcaption></figure>` : ""}
+            ${NI ? `<figure class="photo"><span class="washi sg"></span><img src="${IMG[NI.img] || NI.img}" alt="${NI.alt}"><figcaption>${a.tease}<small class="credit">Pictured: ${NI.alt}.<br>Photo: <a href="${NI.page}" target="_blank" rel="noopener">${NI.credit}${NI.page.includes('commons.wikimedia.org') ? ', via Wikimedia Commons' : ''}</a></small></figcaption></figure>` : ""}
             <div class="cols"><p>${a.what}</p>${a.classlink ? '' : `<p><i>${a.link}</i></p>`}<p class="links">${readLinks(a)}</p></div>
             <div class="leadmore">${a.classlink ? fc(a) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a)}</div></div>` : ''}</div>
           </article>
@@ -3291,7 +3291,7 @@ const REFS = {
     window.scrollTo(0, 0);
   }
   try {
-    document.getElementById('photocredits').innerHTML = Object.values(NEWSIMG).map(x => `<li>${x.alt}. Photo: <a href="${x.page}" target="_blank" rel="noopener">${x.credit}, via Wikimedia Commons</a></li>`).join('');
+    document.getElementById('photocredits').innerHTML = Object.values(NEWSIMG).map(x => `<li>${x.alt}. Photo: <a href="${x.page}" target="_blank" rel="noopener">${x.credit}${x.page.includes('commons.wikimedia.org') ? ', via Wikimedia Commons' : ''}</a></li>`).join('');
     document.getElementById('vidcredits').innerHTML = Object.entries(MEDIA).filter(([, m]) => m.yt).map(([t, m]) => `<li><i>${t}</i>: ${/ted/i.test(m.genre || '') ? 'talk' : 'trailer'} on <a href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">YouTube</a></li>`).join('');
   } catch (e) {}
   addEventListener('hashchange', route);

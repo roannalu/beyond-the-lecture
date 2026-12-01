@@ -296,6 +296,30 @@ img{display:block;max-width:100%}
 .radio small{display:block;font-family:var(--type);font-size:11px;letter-spacing:.12em}
 .radio p{margin:.3em 0;font-size:15px}
 
+/* ===== WELCOME NOTE (home) ===== */
+.welcome{background:radial-gradient(circle,rgba(110,52,67,.10) 1.2px,transparent 1.8px) 0 0/24px 24px,linear-gradient(180deg,var(--paper),var(--lilac) 55%,var(--paper));padding-block:70px 80px}
+.wcard{position:relative;max-width:780px;margin:0 auto;background:#fffaf1;padding:52px clamp(22px,6vw,66px) 40px;rotate:-.4deg;box-shadow:0 18px 40px rgba(61,42,48,.16);
+  background-image:repeating-linear-gradient(transparent 0 31px,rgba(143,170,196,.22) 31px 32px);background-position:0 120px}
+.wcard::before{content:"";position:absolute;top:-14px;left:50%;translate:-50% 0;width:150px;height:30px;rotate:-3deg;background:repeating-linear-gradient(45deg,rgba(216,167,173,.85) 0 8px,rgba(243,220,220,.85) 8px 16px);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+.wcard .whead{text-align:center;margin-bottom:22px}
+.wcard p{font-size:18px;line-height:1.75;margin:0 0 1.1em}
+.wcard p.first::first-letter{float:left;font-family:var(--display);font-style:italic;font-weight:600;font-size:64px;line-height:.8;margin:6px 10px 0 0;color:var(--fig)}
+.wcard .pull{font-family:var(--hand);font-size:clamp(28px,4vw,36px);line-height:1.1;color:var(--fig);text-align:center;margin:26px auto 28px;max-width:30ch}
+.wcard .pull::before,.wcard .pull::after{content:"✦";display:block;font-family:var(--display);font-size:14px;color:var(--gold);margin:6px 0}
+.wcard .wsign{font-family:var(--hand);font-size:32px;color:var(--fig);text-align:right;margin:6px 0 0}
+.lofi{margin:26px 0 6px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lofi button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-family:var(--type);font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:10px 18px 8px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .2s}
+.lofi button:hover,.lofi button:focus-visible{transform:translateY(-2px)}
+.lofi button:focus-visible{outline:2px dashed var(--fig);outline-offset:4px}
+.lofi .spin{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--paper);position:relative}
+.lofi .spin::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--paper)}
+.lofi.on .spin{animation:reel 2s linear infinite}
+@keyframes reel{to{transform:rotate(360deg)}}
+.lofi .box{width:min(420px,100%);aspect-ratio:16/9;border-radius:10px;overflow:hidden;box-shadow:0 10px 22px rgba(61,42,48,.2)}
+.lofi .box iframe{width:100%;height:100%;border:0;display:block}
+.lofi small{font-family:var(--body);font-size:12.5px;color:#6b5458}
+@media (prefers-reduced-motion:reduce){.lofi.on .spin{animation:none}}
+
 /* ===== POSTCARD BACKS (real cases) ===== */
 .time .stop{width:min(660px,100%)}
 .pcb{display:grid;grid-template-columns:minmax(0,1.55fr) 2px minmax(0,1fr);gap:20px;background:#fffaf1;border:1px solid #e2d4bb;padding:24px 22px 22px;box-shadow:0 12px 26px rgba(61,42,48,.16);rotate:-1.2deg;position:relative;
@@ -2173,6 +2197,19 @@ const REFS = {
         </div>
       </div>
     </header>
+    <section class="scene welcome" data-sec="welcome" aria-labelledby="welcome-h">
+      <div class="inner"><article class="wcard">
+        <div class="whead"><span class="tape rose">Start here</span><h2 class="sec-title" id="welcome-h">Why I made this</h2><div class="hand">a little note before you start scrolling</div></div>
+        <p class="first">Hi, and welcome! <i>Beyond the Lecture</i> is my Enhanced Contribution for ANTHRO 2278A, Anthropology of Race, Ethnicity, and Identity. The idea is simple. Each lesson from our course gets its own page, and each page goes a little deeper than the lecture and the readings did. You will find extra articles, peer-reviewed research, real cases from history and the news, and movies and books that bring the same ideas to life.</p>
+        <p>I wanted this to be more than a list of extra readings. Every page follows its topic through time. The past shows us the roots, where these ideas came from. The present shows how they still shape people's lives today. The future asks what we need to start thinking about now, because where our world is headed depends on what we do with what we know. Some of it is hard to read and some of it is hopeful. I tried to show both the good and the bad, because both are part of the story.</p>
+        <p>Anthropology is the study of humans: our bodies, our cultures, our languages, our past, and what makes us human in the first place. This course showed me that race is not written in our biology, but racism still has very real effects on people's health, schooling, jobs and safety. That is why I think these topics matter to everyone, not only to the people they affect most directly. Everything in our world bounces off of everything else.</p>
+        <p class="pull">every issue of humanity matters to every human being</p>
+        <p>So please, do not just read this. Click on things. Flip the tarot cards, follow the postcards, play a trailer, and open the letter at the end of each lesson. I hope you finish with a longer to-read and to-watch list than you started with, and with a few new reasons to care.</p>
+        <p>Most of all, enjoy it and have fun! Put on some lofi music and scroll.</p>
+        <div class="lofi"><button type="button" aria-expanded="false"><span class="spin" aria-hidden="true"></span><span class="lbl">press play for lofi</span></button><div class="box" hidden></div><small>music: <a href="https://www.youtube.com/watch?v=jfKfPfyJRdk" target="_blank" rel="noopener">lofi hip hop radio, Lofi Girl on YouTube ↗</a></small></div>
+        <p class="wsign">~ Roanna</p>
+      </article></div>
+    </section>
     <section class="scene contents" data-sec="toc">
       <div class="inner">
         <div class="about">
@@ -2184,6 +2221,12 @@ const REFS = {
       </div>
     </section>`;
     scatter(0);
+    const lf = view.querySelector('.lofi');
+    if (lf) lf.querySelector('button').addEventListener('click', () => {
+      const box = lf.querySelector('.box'), b = lf.querySelector('button'), on = box.hidden;
+      box.hidden = !on; box.innerHTML = on ? '<iframe src="https://www.youtube-nocookie.com/embed/jfKfPfyJRdk?autoplay=1" title="Lofi music player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>' : '';
+      lf.classList.toggle('on', on); b.setAttribute('aria-expanded', on); b.querySelector('.lbl').textContent = on ? 'pause the music' : 'press play for lofi';
+    });
   }
 
   /* ---------- lesson ---------- */

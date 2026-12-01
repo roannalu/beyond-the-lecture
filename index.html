@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond the Lecture</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;1,6..96,500&family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Reenie+Beanie&family=Special+Elite&family=UnifrakturMaguntia&display=swap">
@@ -328,39 +330,29 @@ img{display:block;max-width:100%}
 }
 
 /* ===== LESSON CONTENTS (title page) ===== */
-.jumpscene{background:radial-gradient(circle,rgba(241,205,140,.55) 1px,transparent 1.6px) 0 0/26px 26px,radial-gradient(ellipse at 50% 0%,#6b3448,#43222f 55%,#2f1822);color:#f6ece4;padding-block:64px 74px;margin-top:40px}
-.jumpscene::before,.jumpscene::after{content:"";position:absolute;left:0;right:0;height:22px;background:var(--paper);z-index:1}
+.jumpscene{background:radial-gradient(circle,rgba(241,205,140,.28) 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#4a2533,#341b25);color:#f6ece4;padding-block:46px 50px;margin-top:28px}
+.jumpscene::before,.jumpscene::after{content:"";position:absolute;left:0;right:0;height:12px;background:var(--paper);z-index:1}
 .jumpscene::before{top:-1px;clip-path:polygon(0 0,100% 0,100% 40%,94% 75%,86% 35%,77% 80%,68% 30%,58% 70%,49% 25%,40% 75%,31% 35%,22% 80%,13% 30%,5% 70%,0 40%)}
 .jumpscene::after{bottom:-1px;background:var(--news);clip-path:polygon(0 100%,100% 100%,100% 50%,93% 20%,85% 65%,76% 25%,67% 70%,57% 30%,48% 75%,39% 25%,30% 65%,21% 20%,12% 70%,4% 30%,0 60%)}
-.jumpscene .inner{text-align:center}
-.jumpscene h2{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(40px,6vw,70px);line-height:.95;margin:12px 0 4px;color:#f1cd8c;text-shadow:0 0 30px rgba(241,205,140,.35)}
-.jumpscene .hand{color:#f3c9cf}
-.jumps{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:30px 34px;margin-top:40px}
-.jump{all:unset;cursor:pointer;position:relative;display:grid;place-items:center;text-align:center;color:var(--ink);transition:transform .3s cubic-bezier(.2,1.4,.4,1);box-shadow:0 12px 24px rgba(0,0,0,.35)}
-.jump:hover,.jump:focus-visible{transform:translateY(-10px) rotate(0deg) scale(1.06)}
-.jump:focus-visible{outline:2px dashed #f1cd8c;outline-offset:6px}
-.jump b{display:block;font-family:var(--display);font-style:italic;font-weight:600;font-size:22px;line-height:1}
-.jump small{display:block;font-family:var(--type);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:6px;opacity:.8}
-.j-news{width:180px;height:200px;background:#f1ebdf;rotate:-5deg;padding:14px;align-content:start;background-image:repeating-linear-gradient(transparent 0 9px,rgba(61,42,48,.12) 9px 10px);background-position:0 70px;background-size:100% 90px;background-repeat:no-repeat}
-.j-news i{display:block;font-family:var(--gothic);font-style:normal;font-size:26px;line-height:1;border-block:2px double var(--ink);padding:4px 0;margin-bottom:94px}
-.j-tarot{width:130px;height:210px;border-radius:10px;border:5px solid #fbf6ec;background:radial-gradient(circle,var(--blush) 2px,transparent 2.6px) 0 0/12px 12px,var(--rose);rotate:6deg}
-.j-tarot span{background:#fbf6ec;padding:10px 8px;border-radius:8px;border:1.5px solid var(--gold)}
-.j-time{width:210px;height:140px;background:#fffaf1;rotate:-3deg;padding:12px 14px;grid-template-columns:1fr 2px 54px;gap:8px;text-align:left}
-.j-time .dv{width:2px;height:100%;background:repeating-linear-gradient(#cdbb9c 0 6px,transparent 6px 9px)}
-.j-time .st{width:50px;height:60px;align-self:start;background:var(--blush);border:3px dotted #fff;outline:1px solid #e0cfd0}
-.j-cinema{width:200px;height:110px;background:var(--rose);color:#fff;rotate:4deg;
-  -webkit-mask:radial-gradient(circle 11px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 11px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
-.j-cinema::after{content:"";position:absolute;right:46px;top:10px;bottom:10px;border-right:2px dashed rgba(255,255,255,.7)}
-.j-cinema span{padding-right:44px}
-.j-nook{width:120px;height:180px;border-radius:3px 10px 10px 3px;background:#7b8f6e;color:#fff6e6;rotate:-4deg;box-shadow:inset 8px 0 0 rgba(0,0,0,.18),0 12px 24px rgba(0,0,0,.35);padding:12px 10px 12px 18px}
-.j-nook::after{content:"";position:absolute;inset:8px 6px 8px 14px;border:1.5px solid rgba(255,236,190,.6)}
-.j-think{width:190px;height:124px;background:var(--blush);rotate:5deg;overflow:hidden}
-.j-think::before{content:"";position:absolute;inset:0 0 auto;height:70px;background:#ecc5cb;clip-path:polygon(0 0,100% 0,50% 100%)}
-.j-think span{position:relative;margin-top:42px}
-.j-think .wax{position:absolute;left:50%;top:52px;translate:-50% -50%;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b2475d,#6e3443)}
-.j-refs{width:180px;height:120px;background:#fdfaf1;rotate:-6deg;padding:10px 14px;background-image:linear-gradient(#c45b5b,#c45b5b),repeating-linear-gradient(transparent 0 15px,#c9d6e3 15px 16px);background-size:100% 1.5px,100% 100%;background-position:0 30px,0 34px;background-repeat:no-repeat}
-@media (max-width:600px){.jumps{gap:22px 18px}.j-news{width:150px;height:170px}.j-news i{margin-bottom:64px;font-size:22px}.j-time{width:180px}}
+.jumpscene .inner{max-width:1040px;margin-inline:auto}
+.jhead{display:flex;align-items:center;gap:18px;color:#f1cd8c;margin-bottom:22px}
+.jhead::before,.jhead::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(241,205,140,.7))}
+.jhead::after{background:linear-gradient(90deg,rgba(241,205,140,.7),transparent)}
+.jhead div{text-align:center}
+.jhead small{display:block;font-family:var(--type);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#e8b9c1}
+.jhead h2{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(30px,4vw,42px);line-height:1;margin:6px 0 0;color:#f1cd8c}
+.jumps{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+.jump{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 8px 12px;border:1px solid rgba(241,205,140,.55);border-radius:4px;background:rgba(255,255,255,.035);outline:1px solid rgba(241,205,140,.18);outline-offset:-5px;color:#f6ece4;transition:background .25s,transform .25s,border-color .25s}
+.jump:hover,.jump:focus-visible{background:rgba(241,205,140,.13);border-color:#f1cd8c;transform:translateY(-3px)}
+.jump:focus-visible{outline:2px solid #f1cd8c;outline-offset:3px}
+.jump .num{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.12em;color:#f1cd8c}
+.jump svg{width:36px;height:36px;fill:none;stroke:#f1cd8c;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.jump b{font-family:var(--display);font-style:italic;font-weight:600;font-size:18px;line-height:1.05}
+.jump .t{display:flex;flex-direction:column;align-items:inherit;gap:4px;flex:1}
+.jump small{font-family:var(--type);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#e8b9c1;margin-top:auto}
+@media (max-width:600px){.jumpscene{padding-block:36px 40px}.jhead{gap:10px;margin-bottom:16px}.jumps{grid-template-columns:1fr 1fr;gap:8px}
+  .jump{flex-direction:row;text-align:left;gap:10px;padding:10px 10px}.jump .num{font-size:13px;min-width:22px}.jump svg{width:28px;height:28px;flex:none}
+  .jump .t{gap:2px;align-items:flex-start;text-align:left}.jump b{font-size:16px}.jump:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* genre chips, links, players, notes */
 .genre{display:inline-block;font-family:var(--type);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--blush);color:var(--fig);padding:3px 9px 2px;border-radius:20px;margin:2px 0 8px;line-height:1.5}
@@ -1261,17 +1253,26 @@ const REFS = {"2": ["American Association of Biological Anthropologists. (2019).
       const has = {news: read.length, tarot: research.length, time: cases.length, cinema: fun.filter(isFilm).length, nook: fun.filter(f => !isFilm(f)).length};
       const pl = (k, a, b) => `${k} ${k === 1 ? a : b}`;
       const J = [];
-      if (has.news) J.push(`<button class="jump j-news" data-go="sec-news"><span><i>The Daily Lecture</i><b>Read</b><small>${pl(has.news,'article','articles')}</small></span></button>`);
-      if (has.tarot) J.push(`<button class="jump j-tarot" data-go="sec-tarot"><span><b>Draw a card</b><small>${pl(has.tarot,'study','studies')}</small></span></button>`);
-      if (has.time) J.push(`<button class="jump j-time" data-go="sec-time"><span><b>Past, present &amp; future</b><small>${pl(has.time,'postcard','postcards')}</small></span><span class="dv"></span><span class="st"></span></button>`);
-      if (has.cinema) J.push(`<button class="jump j-cinema" data-go="sec-cinema"><span><small>admit one</small><b>Movie night</b><small>${pl(has.cinema,'film or show','films &amp; shows')}</small></span></button>`);
-      if (has.nook) J.push(`<button class="jump j-nook" data-go="sec-nook"><span><b>Book club &amp; tea</b><small>${pl(has.nook,'pick','picks')}</small></span></button>`);
-      J.push(`<button class="jump j-think" data-go="sec-think"><span class="wax"></span><span><b>A letter for you</b><small>${pl((P.think||[]).length,'question','questions')}</small></span></button>`);
-      if (typeof REFS !== 'undefined' && REFS[n]) J.push(`<button class="jump j-refs" data-go="sec-refs"><span><small>references</small><b>Works cited</b><small>${pl(REFS[n].length,'source','sources')}</small></span></button>`);
-      h += `<section class="scene jumpscene" data-sec="jumps" aria-label="Inside this lesson"><div class="inner">
-        <span class="tape" style="background:#f1cd8c;color:#3d2a30">Lesson ${n} · contents</span>
-        <h2>Inside this lesson</h2>
-        <div class="hand">tap anything to jump straight there</div>
+      const IC = {
+        news:'<path d="M5 7h22v18H7a2 2 0 0 1-2-2z"/><path d="M27 11h2v12a2 2 0 0 1-2 2"/><path d="M9 11h14M9 15h6M9 19h6M18 15h5v4h-5z"/>',
+        tarot:'<rect x="9" y="4" width="14" height="24" rx="2"/><rect x="11.5" y="6.5" width="9" height="19" rx="1"/><path d="M16 11.5l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/>',
+        time:'<rect x="4" y="8" width="24" height="16" rx="1"/><path d="M16 11v10" stroke-dasharray="2 2"/><rect x="20" y="11" width="5" height="6"/><path d="M7 13h6M7 16h6M7 19h4"/>',
+        cinema:'<path d="M5 10h22v4a2 2 0 0 0 0 4v4H5v-4a2 2 0 0 0 0-4z"/><path d="M21 10v12" stroke-dasharray="1.5 2"/><path d="M10 14.5h6M10 17.5h4"/>',
+        nook:'<path d="M5 9c3-1.5 7-1.5 11 0v15c-4-1.5-8-1.5-11 0z"/><path d="M16 9c3-1.5 7-1.5 11 0v15c-4-1.5-8-1.5-11 0"/><path d="M8 13h5M8 16h5M19 13h5M19 16h5"/>',
+        think:'<rect x="4" y="9" width="24" height="15" rx="1"/><path d="M4 9l12 9 12-9"/><circle cx="16" cy="18" r="2.6"/>',
+        refs:'<rect x="5" y="8" width="22" height="16" rx="1"/><path d="M5 12.5h22"/><path d="M9 16.5h14M9 20h10"/>'
+      };
+      const RN = ['I','II','III','IV','V','VI','VII','VIII'];
+      const add = (go, ic, name, count) => J.push(`<button class="jump" data-go="${go}"><span class="num">${RN[J.length]}</span><svg viewBox="0 0 32 32" aria-hidden="true">${IC[ic]}</svg><span class="t"><b>${name}</b><small>${count}</small></span></button>`);
+      if (has.news) add('sec-news','news','Read',pl(has.news,'article','articles'));
+      if (has.tarot) add('sec-tarot','tarot','Research',pl(has.tarot,'study','studies'));
+      if (has.time) add('sec-time','time','Past, present &amp; future',pl(has.time,'postcard','postcards'));
+      if (has.cinema) add('sec-cinema','cinema','Movie night',pl(has.cinema,'film or show','films &amp; shows'));
+      if (has.nook) add('sec-nook','nook','Book club &amp; tea',pl(has.nook,'pick','picks'));
+      add('sec-think','think','A letter for you',pl((P.think||[]).length,'question','questions'));
+      if (typeof REFS !== 'undefined' && REFS[n]) add('sec-refs','refs','Works cited',pl(REFS[n].length,'source','sources'));
+      h += `<section class="scene jumpscene" data-sec="jumps" aria-label="Chapters beyond Lesson ${n}"><div class="inner">
+        <div class="jhead"><div><small>${J.length} chapters · tap one to jump there</small><h2>Beyond Lesson ${n}</h2></div></div>
         <nav class="jumps">${J.join('')}</nav>
       </div></section>`;
     }
@@ -1460,7 +1461,6 @@ const REFS = {"2": ["American Association of Biological Anthropologists. (2019).
     time:[[86,6,80,12,.2],[3,38,84,0,.25],[84,52,70,-12,.3],[5,86,86,-6,.2],[92,92,46,12,.15]],
     cinema:[[3,16,70,-8,.2,'s52_7'],[89,14,150,8,.15,'s52_5'],[2,58,96,-6,.2,'s52_0'],[90,56,90,8,.2,'s52_8'],[88,86,90,-4,.15,'s52_1'],[4,88,80,6,.1,'s45_6'],[46,96,90,-4,.1,'s47_7']],
     nook:[[16,6,130,-6,.15,'s47_14'],[74,8,90,6,.2,'s45_0'],[28,95,70,-4,.05,'s53_1'],[70,96,84,8,.05,'s47_3'],[40,90,80,-6,.05,'s53_0'],[58,88,70,6,.05,'s47_11']],
-    jumps:[[3,12,70,-10,.2],[91,10,60,8,.25],[5,78,56,6,.15],[92,74,70,-6,.2]],
     think:[[8,12,96,-10,.2],[86,18,52,0,.25],[12,62,88,0,.2],[84,58,80,16,.3],[70,6,96,-8,.12]]
   };
   let stickers = [];

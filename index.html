@@ -3014,7 +3014,7 @@ const REFS = {
     if (read.length) {
       const [a, b, ...rest] = read;
       const rt = r => r.readtime ? `<span class="rtime">⏱ ${r.readtime}</span>` : '';
-      const fc = r => r.classlink ? `<div class="fromclass"><span class="ftape"></span><b>FROM CLASS · WHY I PICKED THIS</b><p>${r.classlink}</p></div>` : '';
+      const fc = r => r.classlink ? `<div class="fromclass"><span class="ftape"></span><b>LESSON CONNECTION</b><p>${r.classlink}</p></div>` : '';
       const ktn = r => (r.takeaways && r.takeaways.length) ? `<div class="ktn"><h4>Key takeaways</h4><ol>${r.takeaways.map(t => `<li>${t}</li>`).join('')}</ol></div>` : '';
       const nums = r => (r.numbers && r.numbers.length) ? `<div class="nums"><h4>By the numbers</h4><div class="ngrid n${r.numbers.length}">${r.numbers.map(([big, lab]) => `<div><b>${big}</b><span>${lab}</span></div>`).join('')}</div></div>` : '';
       const ex = r => (r.word || r.talk) ? `<div class="extras">${r.word ? `<div class="wtk"><h4>Word to know</h4><p><b>${r.word[0]}</b> <i>n.</i> ${r.word[1]}</p></div>` : ''}${r.talk ? `<div class="talk"><h4>Talk about it</h4><p>${r.talk}</p></div>` : ''}</div>` : '';

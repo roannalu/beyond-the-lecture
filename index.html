@@ -304,8 +304,10 @@ img{display:block;max-width:100%}
 .wcard .whead{text-align:center;margin-bottom:22px}
 .wcard p{font-size:18px;line-height:1.75;margin:0 0 1.1em}
 .wcard p.first::first-letter{float:left;font-family:var(--display);font-style:italic;font-weight:600;font-size:64px;line-height:.8;margin:6px 10px 0 0;color:var(--fig)}
-.wcard .pull{font-family:var(--hand);font-size:clamp(28px,4vw,36px);line-height:1.1;color:var(--fig);text-align:center;margin:26px auto 28px;max-width:30ch}
-.wcard .pull::before,.wcard .pull::after{content:"✦";display:block;font-family:var(--display);font-size:14px;color:var(--gold);margin:6px 0}
+.wquote{margin:30px auto 32px;max-width:560px;text-align:center}
+.wquote::before{content:"✦";display:block;font-family:var(--display);font-size:14px;color:var(--gold);margin-bottom:8px}
+.wquote blockquote{margin:0;font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(26px,3.6vw,34px);line-height:1.2;color:var(--fig)}
+.wquote figcaption{margin-top:10px;font-family:var(--type);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#8a6a70}
 .wcard .wsign{font-family:var(--hand);font-size:32px;color:var(--fig);text-align:right;margin:6px 0 0}
 .lofi{margin:26px 0 6px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .lofi button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-family:var(--type);font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:10px 18px 8px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .2s}
@@ -2199,11 +2201,11 @@ const REFS = {
     </header>
     <section class="scene welcome" data-sec="welcome" aria-labelledby="welcome-h">
       <div class="inner"><article class="wcard">
-        <div class="whead"><span class="tape rose">Start here</span><h2 class="sec-title" id="welcome-h">Why I made this</h2><div class="hand">a little note before you start scrolling</div></div>
+        <div class="whead"><span class="tape rose">Why I made this</span><h2 class="sec-title" id="welcome-h">Dear reader…</h2></div>
         <p class="first">Hi, and welcome to <i>Beyond the Lecture</i>, the Enhanced Contribution I made for ANTHRO 2278A, Anthropology of Race, Ethnicity, and Identity. The idea behind this website is to give every lesson from our course its own page, where you can go a little deeper than our lectures and readings took us and explore extra articles and peer-reviewed research alongside real cases from history and the news, as well as movies and books that bring the same ideas to life.</p>
         <p>I wanted this to feel like more than a list of extra readings, so each page follows its topic through time. Looking at the past helps us understand the roots of these ideas and where they first came from, while the present shows us how they still shape people's lives today, and the future asks us to think about where our world is headed and what we need to start paying attention to now. Some of what you will find here is hard to read and some of it is really hopeful, and I chose to include both because the good and the bad are equally part of the story.</p>
         <p>Anthropology is the study of humans, which means looking at our bodies, our cultures, our languages and our history to understand what makes us human in the first place. One of the biggest things this course taught me is that race is not written in our biology, and yet racism still has very real effects on people's health, education, work and safety. That is the reason I believe these topics matter to every one of us and not only to the people they affect most directly, because everything in our world is connected and bounces off of everything else.</p>
-        <p class="pull">every issue of humanity matters to every human being</p>
+        <figure class="wquote"><blockquote>“Whatever affects one directly, affects all indirectly.”</blockquote><figcaption>Martin Luther King Jr., <i>Letter from Birmingham Jail</i>, 1963</figcaption></figure>
         <p>So as you scroll, I hope you will do more than read and actually play with the pages by flipping the tarot cards, following the postcards through time, watching a trailer and opening the letter waiting at the end of each lesson. My hope is that you leave with a longer list of things you want to read and watch than when you arrived, along with a few new reasons to care about these issues.</p>
         <p>Most of all, I hope you enjoy it and have fun, so put on some lofi music and take your time scrolling through!</p>
         <div class="lofi"><button type="button" aria-expanded="false"><span class="spin" aria-hidden="true"></span><span class="lbl">press play for lofi</span></button><div class="box" hidden></div><small>music: <a href="https://www.youtube.com/watch?v=jfKfPfyJRdk" target="_blank" rel="noopener">lofi hip hop radio, Lofi Girl on YouTube ↗</a></small></div>

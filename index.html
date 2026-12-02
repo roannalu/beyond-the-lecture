@@ -132,6 +132,11 @@ img{display:block;max-width:100%}
 .lead figure img{max-height:340px;object-fit:cover;object-position:center top}
 .lead figure.landscape{float:none;width:100%;max-width:none;margin:16px 0;rotate:0}
 .lead figure.landscape img{display:block;width:100%;max-height:none;aspect-ratio:5472/3080;object-fit:contain}
+.news-three-part{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+.news-three-part .cols{columns:auto}
+.lead .news-three-part figure{float:none;width:100%;max-width:none;margin:0;rotate:0}
+.news-three-part .fromclass{margin:0}
+@media (min-width:801px){.news-three-part{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
 .cols{columns:2 200px;column-gap:22px;column-rule:1px solid rgba(61,42,48,.18);font-size:16px}
 .cols p{margin:0 0 .7em}
 .cols p:first-child::first-letter{font-family:var(--news-head);font-weight:700;font-size:3.3em;float:left;line-height:.8;padding:5px 7px 0 0;color:var(--fig)}
@@ -3483,6 +3488,9 @@ const REFS = {
       const NI = (typeof NEWSIMG !== 'undefined' && NEWSIMG[n]) || null;
       const underPhoto = n === 5 && NI && a.talk;
       const articlePhoto = NI ? `<figure class="photo${NI.landscape ? ' landscape' : ''}"><span class="washi sg"></span><img src="${IMG[NI.img] || NI.img}" alt="${NI.alt}"><figcaption>${a.tease}<small class="credit">Pictured: ${NI.alt}.<br>Photo: <a href="${NI.page}" target="_blank" rel="noopener">${NI.credit}</a>${NI.license ? ` · <a href="${NI.license}">CC BY-SA 2.0</a>` : ''}</small></figcaption></figure>` : "";
+      const threePart = n === 10 && NI && a.classlink;
+      const placedPhoto = NI ? (underPhoto ? `<div class="photo-discussion">${articlePhoto}${discussion(a)}</div>` : articlePhoto) : "";
+      const articleIntro = `<div class="cols"><p>${a.what}</p>${a.classlink ? '' : `<p><i>${a.link}</i></p>`}<p class="links">${readLinks(a)}</p></div>`;
       h += `
       <section class="scene news" id="sec-news" data-sec="news"><div class="inner">
         <div class="masthead"><div class="ear">LESSON ${n} EDITION<br>gripping reads discovered today</div><h2>The Daily Lecture</h2><div class="ear r">Price: 2 min of your attention span<br>digital copy only</div></div>
@@ -3492,9 +3500,8 @@ const REFS = {
             <div class="kicker">Articles · front page</div>
             <h3>${a.title}</h3>
             <p class="by">${a.by}</p><div class="genre">${readKind(a)}</div>${rt(a)}
-            ${NI ? (underPhoto ? `<div class="photo-discussion">${articlePhoto}${discussion(a)}</div>` : articlePhoto) : ""}
-            <div class="cols"><p>${a.what}</p>${a.classlink ? '' : `<p><i>${a.link}</i></p>`}<p class="links">${readLinks(a)}</p></div>
-            <div class="leadmore">${a.classlink ? fc(a) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a, !sideBySide && !underPhoto)}</div></div>` : ''}</div>
+            ${threePart ? `<div class="news-three-part">${articleIntro}${articlePhoto}${fc(a)}</div>` : `${placedPhoto}${articleIntro}`}
+            <div class="leadmore">${a.classlink ? (threePart ? '' : fc(a)) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a, !sideBySide && !underPhoto)}</div></div>` : ''}</div>
             ${sideBySide && !underPhoto && a.talk ? `<aside class="article-discussion">${discussion(a)}</aside>` : ''}
           </article>
           ${b && P.newsWide ? `<article class="lead pop second">

@@ -302,6 +302,14 @@ img{display:block;max-width:100%}
 @keyframes blink{50%{filter:brightness(.65)}}
 .marquee small{display:block;font-family:var(--type);font-size:12px;letter-spacing:.3em;color:var(--fig)}
 .marquee .sec-title{margin:4px 0 0}
+.filmstrip .film-spotlight{background:#fff3dc;border:2px solid #a76d43;box-shadow:0 16px 36px #351b2240;color:#38221f}
+.film-spotlight .admit{background:#512b37;color:#fff0ce;border-color:#c28d58}
+.film-spotlight .body{padding:clamp(20px,4vw,44px)}
+.film-spotlight .body h3{font-size:clamp(30px,5vw,56px);line-height:1.05;color:#512b37}
+.film-spotlight .body .more{padding:16px 18px;background:#f6e3be;border-inline-start:3px solid #a76d43;line-height:1.6}
+.film-personal{background:#fff9eb;border:1px dashed #a76d43;padding:14px 18px;margin:18px 0;color:#512b37}
+.film-personal b{font-family:var(--type);font-size:12px;letter-spacing:.08em}
+.film-personal p{margin:6px 0 0;line-height:1.6}
 .filmstrip{position:relative;margin:44px auto 0;background:#241819;padding:46px 22px;border-radius:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:22px;box-shadow:0 24px 50px rgba(0,0,0,.35);rotate:-.6deg;max-width:1060px}
 .filmstrip.one{max-width:620px}
 .filmstrip::before,.filmstrip::after{content:"";position:absolute;left:14px;right:14px;height:18px;background:radial-gradient(ellipse 7px 5px,#f6ece4 98%,transparent) 0 0/26px 18px repeat-x;opacity:.9}
@@ -1273,7 +1281,7 @@ const PAGES = {
        "Institutional racism",
        "racism built into the rules and everyday practices of organizations, so it continues even without one prejudiced person (textbook Ch. 3)."
       ],
-      "talk": "Cole changed how he shops, walks and pays just to avoid suspicion. What does that cost a person over a lifetime?"
+      "talk": "Cole describes changing how he shops to avoid suspicion. Think of a time you saw someone being watched by store staff. Did you assume the staff had a reason? What would it have taken for you to question the staff’s judgment instead of the shopper’s behaviour?"
      }
     ]
    },
@@ -1386,6 +1394,15 @@ const PAGES = {
       "tease": "A horror movie about the racism of “nice” people.",
       "what": "A young Black man visits his white girlfriend’s family, who seem welcoming and liberal. Things slowly become terrifying. The film won the Oscar for Best Original Screenplay.",
       "link": "It shows the quieter, polite kinds of racism the lesson described, and how they can be just as harmful as open hatred."
+     },
+     {
+      "type": "watch",
+      "title": "Zootopia",
+      "by": "Film · Walt Disney Animation Studios, 2016",
+      "tease": "A press conference that turns fear into a stereotype.",
+      "what": "Judy Hopps wants to prove she belongs on the police force. But when she suggests that predators might be biologically prone to violence, her words give the city a reason to treat neighbours like Nick Wilde as threats.",
+      "link": "Pair Judy’s press conference with Desmond Cole’s account of being watched and treated as suspicious. Judy sees herself as fair, yet her position gives a stereotype more weight than it would carry coming from an ordinary citizen. The film’s analogy is worth questioning too: predators and prey are biologically different species. What happens when a story about racism uses a world where the groups really do differ that way?",
+      "url": "https://disneyanimation.com/films/zootopia/"
      },
      {
       "type": "fun",
@@ -2058,7 +2075,7 @@ const PAGES = {
        "Streaming",
        "sorting students into different levels of courses, such as academic or applied, which shapes whether they can go on to university (Carl James, in the article)."
       ],
-      "talk": "Were you streamed in high school? Who decided which level you took, and did it shape where you ended up?"
+      "talk": "If a teacher recommended you for the advanced stream, would you have asked how they decided? Imagine two students with the same grades, but only one has a parent who knows they can challenge a placement. Years later, how much of the difference between those students would you be tempted to call ability?"
      }
     ]
    },
@@ -2167,20 +2184,21 @@ const PAGES = {
     "items": [
      {
       "type": "watch",
-      "title": "nîpawistamâsowin: We Will Stand Up",
-      "by": "Documentary · directed by Tasha Hubbard · National Film Board of Canada, 2019",
-      "tease": "One family’s fight for justice in Saskatchewan.",
-      "what": "In 2016, Colten Boushie, a 22-year-old Cree man from Red Pheasant First Nation, was shot and killed on a Saskatchewan farm, and in 2018 a jury with no visibly Indigenous members acquitted the farmer who shot him. Cree filmmaker Tasha Hubbard follows his family’s fight for justice and looks back at the history of the land, the police and the courts.",
-      "link": "The lesson showed how Canadian police and courts fail Indigenous people, from Thunder Bay to federal prisons. This film follows one family through that whole system, in Canada, in recent years."
-     },
-     {
-      "type": "watch",
       "title": "The Grizzlies",
       "by": "Film · directed by Miranda de Pencier, 2018",
       "tease": "A true story of lacrosse, school and survival in Nunavut.",
       "what": "A new teacher in Kugluktuk, Nunavut, starts a lacrosse team with students facing poverty and very high suicide rates. Based on a true story and filmed with Inuit actors.",
       "link": "The lesson’s education section looked at racial bullying in schools and at teens who have to leave home for high school, like the students in <em>Seven Fallen Feathers</em>. This film shows a school in Kugluktuk, Nunavut from the students’ side, and what can change when adults listen.",
       "url": "https://www.imdb.com/title/tt7608418/"
+     },
+     {
+      "type": "watch",
+      "title": "Abbott Elementary: “Gifted Program”",
+      "by": "TV series · Season 1, episode 6 · ABC, 2022",
+      "tease": "Who gets the good project when a school starts sorting kids?",
+      "what": "Janine helps start a gifted program at Abbott, but the kids who aren’t selected notice they’re missing out. The ABC clip shows her taking that problem back to the other teachers.",
+      "link": "Put this next to the article on streaming in Ontario schools. A label can decide who gets more challenging work, more encouragement, or another chance to show what they can do. If the kids who get those opportunities improve faster, the school might read that improvement as proof that it picked the right kids in the first place.",
+      "url": "https://www.youtube.com/watch?v=0TkB2E55R04"
      },
      {
       "type": "fun",
@@ -2252,7 +2270,7 @@ const PAGES = {
        "Environmental racism",
        "when racialized communities are more likely to be exposed to pollution and less likely to be protected from it."
       ],
-      "talk": "Where are the landfills and factories in London, Ontario, and who lives closest to them?"
+      "talk": "If you mapped pollution in London, Ontario, would you draw the map around where people live now or where they lived when the facilities were approved? Whose exposure might disappear from the story depending on which map you choose?"
      },
      {
       "type": "read",
@@ -2414,11 +2432,12 @@ const PAGES = {
     "items": [
      {
       "type": "watch",
-      "title": "There's Something in the Water",
-      "by": "Documentary · Elliot Page & Ian Daniel · Netflix, 2019",
-      "tease": "A road trip through Nova Scotia's polluted communities.",
-      "what": "Based on Dr. Ingrid Waldron's book, this documentary visits Black and Mi'kmaw communities in Nova Scotia living near dumps, mills and pipelines.",
-      "link": "It puts faces and places to the lesson's Canadian examples, including Dr. Waldron herself."
+      "title": "The Hunger Games",
+      "by": "Film series · based on the novels by Suzanne Collins",
+      "tease": "Who gets the abundance, and who lives with the cost?",
+      "what": "Start with the 2012 film, then follow Katniss through <i>Catching Fire</i> and the two <i>Mockingjay</i> films. Panem’s Capitol depends on the districts for labour and resources, yet the people who produce them have little say in how they live or what they get to keep.",
+      "link": "District 12 mines coal for Panem, but the people who do that work live with scarcity and the risks of the mines. What sticks with me is how differently the same system looks from either end of the train ride: Katniss goes from a place where feeding her family takes daily work to a Capitol where food is part of the spectacle. Bullard’s work gives us a way to ask who decided that the benefits and the burdens should land in different places. Grassy Narrows adds another question: what happens when damage to a river threatens a community’s food, work, and ties to a place all at once? Panem is fiction, but that geography gives us a reason to ask whose costs are left out when a real project is sold as progress.",
+      "url": "https://lionsgateplus.com/movies/the-hunger-games/"
      },
      {
       "type": "fun",
@@ -2782,7 +2801,7 @@ const PAGES = {
        "Non-performative",
        "Ahmed’s term for a statement that does not bring about what it names. A university saying it is “committed to diversity” does not make it diverse (Ahmed, <em>On Being Included</em>)."
       ],
-      "talk": "Western has an EDIDA plan. How would you tell whether it is changing things, or mainly making the university look good?"
+      "talk": "Imagine a student reports racism and the university counts the closed complaint as a successful resolution. The student says they stopped responding because the process was exhausting. Whose account would you expect to show up in the annual report, and what would you need to see before calling the process effective?"
      }
     ]
    },
@@ -2930,6 +2949,21 @@ const PAGES = {
  }
 };
 const MEDIA = {
+  "Zootopia": {
+    "genre": "Animation · Adventure · Comedy",
+    "yt": "aIDQizP8NjQ"
+  },
+  "Abbott Elementary: “Gifted Program”": {
+    "genre": "Sitcom · Education",
+    "yt": "cIeV3gA9tf8",
+    "clip": true
+  },
+  "The Hunger Games": {
+    "genre": "Dystopia · Adventure · Adaptation",
+    "yt": "mfmrPu43DF8",
+    "spotlight": true,
+    "note": "The Hunger Games is one of my favourite book and movie series. I used to think first about what happened in the arena, but this lesson made me pay more attention to the train ride out of District 12. The Capitol’s abundance starts to look different when you’ve just watched Katniss work so hard to feed her family, and now I find myself wondering how often I enjoy the benefits of something without ever seeing the place that pays for it."
+  },
  "Skin": {
   "genre": "Drama · Biography · True story",
   "imdb": "tt0964586",
@@ -3176,6 +3210,7 @@ const REFS = {
   "Nerestant, A. (2021, October 1). Racism, prejudice contributed to Joyce Echaquan’s death in hospital, Quebec coroner’s inquiry concludes. <i>CBC News</i>. <a href=\"https://www.cbc.ca/news/canada/montreal/joyce-echaquan-systemic-racism-quebec-government-1.6196038\" target=\"_blank\" rel=\"noopener\">https://www.cbc.ca/news/canada/montreal/joyce-echaquan-systemic-racism-quebec-government-1.6196038</a>",
   "Oreopoulos, P. (2011). Why do skilled immigrants struggle in the labor market? A field experiment with thirteen thousand resumes. <i>American Economic Journal: Economic Policy, 3</i>(4), 148–171. <a href=\"https://doi.org/10.1257/pol.3.4.148\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1257/pol.3.4.148</a>",
   "Peele, J. (Director). (2017). <i>Get out</i> [Film]. Universal Pictures.",
+  "Howard, B., Moore, R., &amp; Bush, J. (Directors). (2016). <i>Zootopia</i> [Film]. Walt Disney Animation Studios.",
   "Spence, N. D., Wells, S., Graham, K., & George, J. (2016). Racial discrimination, cultural resilience, and stress. <i>The Canadian Journal of Psychiatry, 61</i>(5), 298–307. <a href=\"https://doi.org/10.1177/0706743716638653\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1177/0706743716638653</a>",
   "The Canadian Encyclopedia. (n.d.). Viola Desmond. Retrieved December 1, 2026, from <a href=\"https://www.thecanadianencyclopedia.ca/en/article/viola-desmond\" target=\"_blank\" rel=\"noopener\">https://www.thecanadianencyclopedia.ca/en/article/viola-desmond</a>",
   "Thomas, A. (2017). <i>The hate u give</i>. Balzer + Bray."
@@ -3218,7 +3253,7 @@ const REFS = {
   "de Pencier, M. (Director). (2018). <i>The grizzlies</i> [Film]. Mongrel Media. <a href=\"https://www.imdb.com/title/tt7608418/\" target=\"_blank\" rel=\"noopener\">https://www.imdb.com/title/tt7608418/</a>",
   "Department of Justice Canada. (n.d.). <i>Canada’s Black justice strategy</i>. Retrieved December 1, 2026, from <a href=\"https://www.justice.gc.ca/eng/cj-jp/bjs-sjn/index.html\" target=\"_blank\" rel=\"noopener\">https://www.justice.gc.ca/eng/cj-jp/bjs-sjn/index.html</a>",
   "Halifax Regional Municipality. (2010, February 24). <i>An apology for Africville</i>. Retrieved December 1, 2026, from <a href=\"https://www.halifax.ca/about-halifax/diversity-inclusion/african-nova-scotian-affairs/africville/apology\" target=\"_blank\" rel=\"noopener\">https://www.halifax.ca/about-halifax/diversity-inclusion/african-nova-scotian-affairs/africville/apology</a>",
-  "Hubbard, T. (Director). (2019). <i>nîpawistamâsowin: We will stand up</i> [Film]. National Film Board of Canada.",
+  "Temple, J. (Writer), &amp; Sohn, M. (Director). (2022, February 1). Gifted program (Season 1, Episode 6) [TV series episode]. In <i>Abbott Elementary</i>. ABC.",
   "James, C. E. (2020, July 15). Ending ‘streaming’ is only the first step to dismantling systemic racism in Ontario schools. <i>The Conversation</i>. <a href=\"https://theconversation.com/ending-streaming-is-only-the-first-step-to-dismantling-systemic-racism-in-ontario-schools-142617\" target=\"_blank\" rel=\"noopener\">https://theconversation.com/ending-streaming-is-only-the-first-step-to-dismantling-systemic-racism-in-ontario-schools-142617</a>",
   "Kang, S. K., DeCelles, K. A., Tilcsik, A., &amp; Jun, S. (2016). Whitened résumés: Race and self-presentation in the labor market. <i>Administrative Science Quarterly, 61</i>(3), 469–502. <a href=\"https://doi.org/10.1177/0001839216639577\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1177/0001839216639577</a>",
   "Maynard, R. (2017). <i>Policing Black lives: State violence in Canada from slavery to the present</i>. Fernwood Publishing. <a href=\"https://fernwoodpublishing.ca/book/policing-black-lives\" target=\"_blank\" rel=\"noopener\">https://fernwoodpublishing.ca/book/policing-black-lives</a>",
@@ -3236,7 +3271,10 @@ const REFS = {
   "Hudson, M., Garrison, N. A., Sterling, R., Caron, N. R., Fox, K., Yracheta, J., Anderson, J., Wilcox, P., Arbour, L., Brown, A., Taualii, M., Kukutai, T., Haring, R., Te Aika, B., Baynam, G. S., Dearden, P. K., Chagné, D., Malhi, R. S., Garba, I., … Carroll, S. R. (2020). Rights, interests and expectations: Indigenous perspectives on unrestricted access to genomic data. <i>Nature Reviews Genetics, 21</i>(6), 377–384. <a href=\"https://doi.org/10.1038/s41576-020-0228-x\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1038/s41576-020-0228-x</a>",
   "Law, S. (2024, May 23). Mercury poisoning near Grassy Narrows First Nation worsened by industrial pollution, study suggests. <i>CBC News</i>. <a href=\"https://www.cbc.ca/news/canada/thunder-bay/grassy-narrows-first-nation-methylmercury-study-1.7211750\" target=\"_blank\" rel=\"noopener\">https://www.cbc.ca/news/canada/thunder-bay/grassy-narrows-first-nation-methylmercury-study-1.7211750</a>",
   "Nelson, A. (2016). <i>The social life of DNA: Race, reparations, and reconciliation after the genome</i>. Beacon Press.",
-  "Page, E., &amp; Daniel, I. (Directors). (2019). <i>There’s something in the water</i> [Documentary]. Netflix. (Based on Waldron, I. R. G. [2018]. <i>There’s something in the water: Environmental racism in Indigenous &amp; Black communities</i>. Fernwood Publishing.)",
+  "Ross, G. (Director). (2012). <i>The hunger games</i> [Film]. Lionsgate.",
+  "Lawrence, F. (Director). (2013). <i>The hunger games: Catching fire</i> [Film]. Lionsgate.",
+  "Lawrence, F. (Director). (2014). <i>The hunger games: Mockingjay – Part 1</i> [Film]. Lionsgate.",
+  "Lawrence, F. (Director). (2015). <i>The hunger games: Mockingjay – Part 2</i> [Film]. Lionsgate.",
   "Smith, K., Luginaah, I., & Lockridge, A. (2010). ‘Contaminated’ therapeutic landscape: The case of the Aamjiwnaang First Nation in Ontario, Canada. <i>Geography Research Forum, 30</i>, 66–87. <a href=\"https://doi.org/10.64166/c5jcrh51\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.64166/c5jcrh51</a>",
   "Sonntag, P., Jarvis, C., & Russell, A. (2024, April 25). Ontario First Nation declares state of emergency amid skyrocketing benzene levels. <i>Global News</i>. <a href=\"https://globalnews.ca/news/10451475/ontario-first-nation-state-of-emergency-benzene/\" target=\"_blank\" rel=\"noopener\">https://globalnews.ca/news/10451475/ontario-first-nation-state-of-emergency-benzene/</a>",
   "Tessum, C. W., Paolella, D. A., Chambliss, S. E., Apte, J. S., Hill, J. D., &amp; Marshall, J. D. (2021). PM<sub>2.5</sub> polluters disproportionately and systemically affect people of color in the United States. <i>Science Advances, 7</i>(18), eabf4491. <a href=\"https://doi.org/10.1126/sciadv.abf4491\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1126/sciadv.abf4491</a>",
@@ -3568,14 +3606,14 @@ const REFS = {
   const isFilm = f => !M_(f).book && !isTalk(f) && (f.type === 'watch' || /film|series|documentary|show|tv/.test(esc(f.by).toLowerCase()));
   const A = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label} ↗</a>`;
   const trailerURL = (f, M) => M.yt ? `https://www.youtube.com/watch?v=${M.yt}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(f.title + ' ' + ((esc(f.by).match(/(19|20)\d\d/) || [''])[0]) + ' trailer')}`;
-  const screenLinks = (f, M) => [M.imdb && A(`https://www.imdb.com/title/${M.imdb}/`, 'IMDb'), A(trailerURL(f, M), isTalk(f) ? 'watch on YouTube' : 'trailer on YouTube'), M.full && A(M.full, 'full documentary'), f.url && A(f.url, 'more info')].filter(Boolean);
+  const screenLinks = (f, M) => [M.imdb && A(`https://www.imdb.com/title/${M.imdb}/`, 'IMDb'), A(trailerURL(f, M), M.clip ? 'watch the clip on YouTube' : isTalk(f) ? 'watch on YouTube' : 'trailer on YouTube'), M.full && A(M.full, 'full documentary'), f.url && A(f.url, 'more info')].filter(Boolean);
   const yt = id => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Video player" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   function filmHTML(f, n, i) {
     const by = esc(f.by), M = M_(f);
-    return `<article class="cell pop">
+    return `<article class="cell pop${M.spotlight ? ' film-spotlight' : ''}">
       <div class="admit"><span>Admit one · ${by.split('·')[0].trim()}</span><span>No. ${String(n).padStart(3,'0')}-${i+1}</span></div>
       <div class="screen">${M.yt ? yt(M.yt) : ''}</div>
-      <div class="body"><h3>${f.title}</h3>${M.genre ? `<div class="genre">${M.genre}</div>` : ''}<p class="who">${by.split('·').slice(1).join('·').trim()}</p><p>${f.what}</p>${why(f, 'LESSON CONNECTION')}<p class="links">${screenLinks(f, M).join(' · ')}</p></div>
+      <div class="body"><h3>${f.title}</h3>${M.genre ? `<div class="genre">${M.genre}</div>` : ''}<p class="who">${by.split('·').slice(1).join('·').trim()}</p><p>${f.what}</p>${why(f, 'LESSON CONNECTION')}${M.spotlight && M.note ? `<aside class="film-personal"><b>✎ A NOTE FROM ME</b><p>${M.note}</p></aside>` : ''}<p class="links">${screenLinks(f, M).join(' · ')}</p></div>
     </article>`;
   }
   let coverN = 0;

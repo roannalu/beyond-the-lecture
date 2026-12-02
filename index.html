@@ -136,6 +136,9 @@ img{display:block;max-width:100%}
 .news-three-part .cols{columns:auto}
 .lead .news-three-part figure{float:none;width:100%;max-width:none;margin:0;rotate:0}
 .news-three-part .fromclass{margin:0}
+.news-three-part .portrait-discussion{margin-top:16px}
+.news-three-part .portrait-discussion .talk{padding-block:6px}
+.news-three-part .portrait-discussion h4{font:400 11.5px var(--type);letter-spacing:.16em;text-transform:uppercase;color:var(--fig);margin:0 0 6px}
 @media (min-width:801px){.news-three-part{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
 .cols{columns:2 200px;column-gap:22px;column-rule:1px solid rgba(61,42,48,.18);font-size:16px}
 .cols p{margin:0 0 .7em}
@@ -3500,8 +3503,8 @@ const REFS = {
             <div class="kicker">Articles · front page</div>
             <h3>${a.title}</h3>
             <p class="by">${a.by}</p><div class="genre">${readKind(a)}</div>${rt(a)}
-            ${threePart ? `<div class="news-three-part">${articleIntro}${articlePhoto}${fc(a)}</div>` : `${placedPhoto}${articleIntro}`}
-            <div class="leadmore">${a.classlink ? (threePart ? '' : fc(a)) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a, !sideBySide && !underPhoto)}</div></div>` : ''}</div>
+            ${threePart ? `<div class="news-three-part"><div>${articleIntro}${ex(a, false)}</div>${articlePhoto}<div>${fc(a)}${a.talk ? `<div class="portrait-discussion">${discussion(a)}</div>` : ''}</div></div>` : `${placedPhoto}${articleIntro}`}
+            <div class="leadmore">${a.classlink ? (threePart ? '' : fc(a)) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${threePart ? '' : ex(a, !sideBySide && !underPhoto)}</div></div>` : ''}</div>
             ${sideBySide && !underPhoto && a.talk ? `<aside class="article-discussion">${discussion(a)}</aside>` : ''}
           </article>
           ${b && P.newsWide ? `<article class="lead pop second">

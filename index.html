@@ -116,6 +116,10 @@ img{display:block;max-width:100%}
 .front{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;align-items:start}
 .lead{grid-column:1/8}
 .side{grid-column:8/13;border-left:1px solid var(--ink);padding-left:24px}
+@media (min-width:801px){
+  .front.equal .lead{grid-column:1/7}
+  .front.equal .side{grid-column:7/13}
+}
 .front.solo .lead{grid-column:1/-1}
 .front.wide .lead.second{border-top:3px double var(--ink);padding-top:26px;margin-top:4px}
 .front.wide .lead.second .pull{font-size:clamp(22px,3vw,28px);max-width:760px}
@@ -1109,25 +1113,10 @@ const PAGES = {
        "Using race in medicine can mislead: cystic fibrosis is underdiagnosed in people of African ancestry because it is thought of as a “white” disease.",
        "The authors still say race is needed as a social and political category, to study how racism creates health gaps."
       ],
-      "numbers": [
-       [
-        "0",
-        "genetic variants that all Africans have and all Europeans lack"
-       ],
-       [
-        "1 of 32",
-        "ancestors that could make someone legally “Black” under some U.S. laws"
-       ],
-       [
-        "4",
-        "scholars who wrote the call in <em>Science</em>"
-       ]
-      ],
       "word": [
        "Genetic diversity",
        "how much variety there is in a group’s DNA. Human genetic diversity is highest in Africa and declines with distance from East Africa (textbook Ch. 2)."
-      ],
-      "talk": "If race is too crude a label for genetics, why might researchers still need it to study health?"
+      ]
      }
     ]
    },
@@ -2581,20 +2570,6 @@ const PAGES = {
        "21% have felt pressure to choose a single race, and 19% say they have felt like a “bridge” between racial groups.",
        "60% are proud of their mixed background, but 55% have faced racial slurs or jokes."
       ],
-      "numbers": [
-       [
-        "6.9%",
-        "of U.S. adults could be considered multiracial"
-       ],
-       [
-        "3 in 10",
-        "have changed how they describe their race"
-       ],
-       [
-        "1,555",
-        "multiracial adults surveyed in 2015"
-       ]
-      ],
       "word": [
        "Racialization",
        "the process of sorting people into racial groups and giving those groups meaning, which changes with time and place."
@@ -2775,6 +2750,7 @@ const PAGES = {
   ]
  },
  "lesson-12": {
+  "newsWide": true,
   "intro": "Our final lesson brought everything home to campus. We read Eternity Martis’s “Token,” about being one of very few Black students at Western, and Sara Ahmed on how universities do “diversity work.” We watched April Baker-Bell on linguistic racism, reviewed Western’s EDIDA plan, and were asked to think about how Our London Family and Philippe Rushton’s legacy shape Western today. This page looks at what students and universities across Canada have done about campus racism, and where things are heading.",
   "note": "Start with the 1969 case. Students at a Montreal university changed Canadian campus history.",
   "groups": [
@@ -3497,7 +3473,7 @@ const REFS = {
       <section class="scene news" id="sec-news" data-sec="news"><div class="inner">
         <div class="masthead"><div class="ear">LESSON ${n} EDITION<br>gripping reads discovered today</div><h2>The Daily Lecture</h2><div class="ear r">Price: 2 min of your attention span<br>digital copy only</div></div>
         <div class="dateline"><span>Vol. ${n}</span><span>London, Ontario</span><span>Fall 2026</span></div>
-        <div class="front${sideBySide ? '' : ' solo'}${P.newsWide ? ' wide' : ''}">
+        <div class="front${sideBySide ? '' : ' solo'}${P.newsWide ? ' wide' : ''}${n === 9 && sideBySide ? ' equal' : ''}">
           <article class="lead pop">
             <div class="kicker">Articles · front page</div>
             <h3>${a.title}</h3>

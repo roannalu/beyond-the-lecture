@@ -3609,9 +3609,10 @@ const REFS = {
   const screenLinks = (f, M) => [M.imdb && A(`https://www.imdb.com/title/${M.imdb}/`, 'IMDb'), A(trailerURL(f, M), M.clip ? 'watch the clip on YouTube' : isTalk(f) ? 'watch on YouTube' : 'trailer on YouTube'), M.full && A(M.full, 'full documentary'), f.url && A(f.url, 'more info')].filter(Boolean);
   const yt = id => `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Video player" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   function filmHTML(f, n, i) {
+  const ticketDigit = String(((n - 2 + i) % 9) + 1);
     const by = esc(f.by), M = M_(f);
     return `<article class="cell pop${M.spotlight ? ' film-spotlight' : ''}">
-      <div class="admit"><span>Admit one · ${by.split('·')[0].trim()}</span><span>No. ${String(n).padStart(3,'0')}-${i+1}</span></div>
+      <div class="admit"><span>Admit one · ${by.split('·')[0].trim()}</span><span>No. ${ticketDigit.repeat(3)}-${ticketDigit}</span></div>
       <div class="screen">${M.yt ? yt(M.yt) : ''}</div>
       <div class="body"><h3>${f.title}</h3>${M.genre ? `<div class="genre">${M.genre}</div>` : ''}<p class="who">${by.split('·').slice(1).join('·').trim()}</p><p>${f.what}</p>${why(f, 'LESSON CONNECTION')}${M.spotlight && M.note ? `<aside class="film-personal"><b>✎ A NOTE FROM ME</b><p>${M.note}</p></aside>` : ''}<p class="links">${screenLinks(f, M).join(' · ')}</p></div>
     </article>`;

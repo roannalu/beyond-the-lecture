@@ -408,6 +408,8 @@ body.tz-open .drag-hint{opacity:0;pointer-events:none}
 .libcard .due{display:flex;justify-content:space-between;font-family:var(--type);font-size:11px;letter-spacing:.12em;height:26px}
 .libcard .due span:last-child{color:#b04a4a;border:1.5px solid #b04a4a;padding:0 6px;rotate:-4deg;line-height:18px}
 .libcard p{margin:0 0 4px}
+.libcard .book-more{margin:4px 0 8px;padding-inline-start:1.3em;list-style:disc}
+.libcard .book-more li + li{margin-top:6px}
 .radio{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;background:#e9d9c3;border:3px solid #7a5a40;border-radius:18px;padding:16px;box-shadow:0 10px 22px rgba(61,42,48,.2)}
 .radio .screen{position:relative;aspect-ratio:16/9;background:#120c0d;border-radius:8px;overflow:hidden}
 .radio .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -3674,7 +3676,7 @@ const REFS = {
     const author = by.split('·')[0].trim();
     const links = [A(`https://www.goodreads.com/search?q=${encodeURIComponent(f.title + ' ' + author)}`, 'Goodreads'), M.imdb && A(`https://www.imdb.com/title/${M.imdb}/`, 'IMDb (screen version)'), M.yt && A(`https://www.youtube.com/watch?v=${M.yt}`, 'trailer'), f.url && A(f.url, 'more info')].filter(Boolean);
     const note = M.note ? `<div class="sticky ${M.note.kind}"><b>${M.note.label || (M.note.kind === 'mine' ? '✎ A NOTE FROM ME' : '✎ WHAT READERS OFTEN SAY')}</b><p>${M.note.text}</p></div>` : '';
-    return `<div class="bookset pop"><div class="cover c${coverN++ % 5}"><div><h3>${f.title}</h3><p>${author}</p></div><div>${M.genre ? `<span class="genre">${M.genre}</span>` : ''}</div></div><div class="stack"><div class="libcard"><div class="due"><span>LIBRARY CARD</span><span>DUE: WHENEVER ✧</span></div><p>${f.what}</p>${f.lens || f.readers ? `<p class="more"><b>MORE ABOUT THE BOOK</b> ${f.lens || f.readers}</p>` : ''}${f.lens && f.readers ? `<p class="more">${f.readers}</p>` : ''}${why(f, 'SIGNIFICANCE')}<p class="links">${links.join(' · ')}</p></div>${note}</div></div>`;
+    return `<div class="bookset pop"><div class="cover c${coverN++ % 5}"><div><h3>${f.title}</h3><p>${author}</p></div><div>${M.genre ? `<span class="genre">${M.genre}</span>` : ''}</div></div><div class="stack"><div class="libcard"><div class="due"><span>LIBRARY CARD</span><span>DUE: WHENEVER ✧</span></div><p>${f.what}</p>${f.lens || f.readers ? `<p class="more"><b>MORE ABOUT THE BOOK</b></p><ul class="book-more">${[f.lens, f.readers].filter(Boolean).map(text => `<li>${text}</li>`).join('')}</ul>` : ''}${why(f, 'SIGNIFICANCE')}<p class="links">${links.join(' · ')}</p></div>${note}</div></div>`;
   }
   const readKind = r => { const b = esc(r.by); return /press|publishing|\bbook\b|novel|memoir/i.test(b) ? 'Book · Nonfiction' : /report|commission|statement|charter|strategy|association|center|centre|council/i.test(b) ? 'Report · Statement' : 'Article · Journalism'; };
   const readLinks = r => { const book = readKind(r).startsWith('Book'); return [r.url && A(r.url, book ? 'publisher page' : 'read it'), book && A(`https://www.goodreads.com/search?q=${encodeURIComponent(r.title + ' ' + esc(r.by).split('·')[0].trim())}`, 'Goodreads')].filter(Boolean).join(' · '); };

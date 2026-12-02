@@ -128,6 +128,8 @@ img{display:block;max-width:100%}
 .by{font-style:italic;font-size:15px;margin:0 0 12px}
 .lead figure{float:right;width:40%;max-width:300px;margin:4px 0 10px 20px;rotate:2deg}
 .lead figure img{max-height:340px;object-fit:cover;object-position:center top}
+.lead figure.landscape{float:none;width:100%;max-width:none;margin:16px 0;rotate:0}
+.lead figure.landscape img{display:block;width:100%;max-height:none;aspect-ratio:5472/3080;object-fit:contain}
 .cols{columns:2 200px;column-gap:22px;column-rule:1px solid rgba(61,42,48,.18);font-size:16px}
 .cols p{margin:0 0 .7em}
 .cols p:first-child::first-letter{font-family:var(--news-head);font-weight:700;font-size:3.3em;float:left;line-height:.8;padding:5px 7px 0 0;color:var(--fig)}
@@ -3156,6 +3158,14 @@ const MEDIA = {
  }
 };
 const NEWSIMG = {
+ "9": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/c/c5/2018_Halifax_Fringe_Festival_on_Gottingen_Street%2C_Halifax%2C_Nova_Scotia_%2844453660001%29.jpg",
+   "alt": "People on Gottingen Street in Halifax’s North End during the 2018 Halifax Fringe Festival",
+   "credit": "Fred:",
+   "page": "https://commons.wikimedia.org/wiki/File:2018_Halifax_Fringe_Festival_on_Gottingen_Street,_Halifax,_Nova_Scotia_(44453660001).jpg",
+   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "landscape": true
+ },
  "2": {
   "img": "n2",
   "alt": "Portrait of Samuel George Morton (1799–1851), author of Crania Americana",
@@ -3478,7 +3488,7 @@ const REFS = {
             <div class="kicker">Articles · front page</div>
             <h3>${a.title}</h3>
             <p class="by">${a.by}</p><div class="genre">${readKind(a)}</div>${rt(a)}
-            ${NI ? `<figure class="photo"><span class="washi sg"></span><img src="${IMG[NI.img] || NI.img}" alt="${NI.alt}"><figcaption>${a.tease}<small class="credit">Pictured: ${NI.alt}.<br>Photo: <a href="${NI.page}" target="_blank" rel="noopener">${NI.credit}</a></small></figcaption></figure>` : ""}
+            ${NI ? `<figure class="photo${NI.landscape ? ' landscape' : ''}"><span class="washi sg"></span><img src="${IMG[NI.img] || NI.img}" alt="${NI.alt}"><figcaption>${a.tease}<small class="credit">Pictured: ${NI.alt}.<br>Photo: <a href="${NI.page}" target="_blank" rel="noopener">${NI.credit}</a>${NI.license ? ` · <a href="${NI.license}">CC BY-SA 2.0</a>` : ''}</small></figcaption></figure>` : ""}
             <div class="cols"><p>${a.what}</p>${a.classlink ? '' : `<p><i>${a.link}</i></p>`}<p class="links">${readLinks(a)}</p></div>
             <div class="leadmore">${a.classlink ? fc(a) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a, !(sideBySide))}</div></div>` : ''}</div>
             ${sideBySide && a.talk ? `<aside class="article-discussion">${discussion(a)}</aside>` : ''}
@@ -3835,7 +3845,7 @@ const REFS = {
     window.scrollTo(0, 0);
   }
   try {
-    document.getElementById('photocredits').innerHTML = Object.values(NEWSIMG).map(x => `<li>${x.alt}. Photo: <a href="${x.page}" target="_blank" rel="noopener">${x.credit}</a></li>`).join('');
+    document.getElementById('photocredits').innerHTML = Object.values(NEWSIMG).map(x => `<li>${x.alt}. Photo: <a href="${x.page}" target="_blank" rel="noopener">${x.credit}</a>${x.license ? ` · <a href="${x.license}">CC BY-SA 2.0</a>` : ''}</li>`).join('');
     document.getElementById('vidcredits').innerHTML = Object.entries(MEDIA).filter(([, m]) => m.yt).map(([t, m]) => `<li><i>${t}</i>: ${/ted/i.test(m.genre || '') ? 'talk' : 'trailer'} on <a href="https://www.youtube.com/watch?v=${m.yt}" target="_blank" rel="noopener">YouTube</a></li>`).join('');
   } catch (e) {}
   addEventListener('hashchange', route);

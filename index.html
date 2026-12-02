@@ -167,7 +167,9 @@ img{display:block;max-width:100%}
 .article-companion-mobile{display:none}
 @media (max-width:800px){.article-companion{display:none}.article-companion-mobile{display:block}}
 .article-discussion{clear:both;margin-top:26px;padding:14px 0 0;border-top:3px double var(--ink)}
-.article-discussion .talk{border:0;border-radius:0;background:#f3ead8;padding:14px 18px;margin:0;border-inline-start:3px solid var(--fig)}
+.article-discussion .talk{border:0;border-radius:0;background:#f3ead8;padding:6px 18px;margin:0;border-inline-start:3px solid var(--fig)}
+.article-companion .talk{padding-block:6px}
+.article-discussion .talk h4,.article-companion .talk h4{margin-bottom:3px}
 .article-discussion .talk::after{display:none}
 .talk p{margin:0;font-family:var(--hand);font-size:24px;line-height:1.1;color:var(--ink)}
 .side .fromclass,.clip .fromclass{margin-top:16px}
@@ -3492,6 +3494,7 @@ const REFS = {
 
     if (read.length) {
       const [a, b, ...rest] = read;
+      const sideBySide = b && !P.newsWide;
       const rt = r => r.readtime ? `<span class="rtime">⏱ ${r.readtime}</span>` : '';
       const fc = r => r.classlink ? `<div class="fromclass"><span class="ftape"></span><b>LESSON CONNECTION</b><p>${r.classlink}</p></div>` : '';
       const ktn = r => (r.takeaways && r.takeaways.length) ? `<div class="ktn"><h4>Key takeaways</h4><ol>${r.takeaways.map(t => `<li>${t}</li>`).join('')}</ol></div>` : '';
@@ -3504,16 +3507,16 @@ const REFS = {
       <section class="scene news" id="sec-news" data-sec="news"><div class="inner">
         <div class="masthead"><div class="ear">LESSON ${n} EDITION<br>gripping reads discovered today</div><h2>The Daily Lecture</h2><div class="ear r">Price: 2 min of your attention span<br>digital copy only</div></div>
         <div class="dateline"><span>Vol. ${n}</span><span>London, Ontario</span><span>Fall 2026</span></div>
-        <div class="front${(b && !P.newsWide) ? '' : ' solo'}${P.newsWide ? ' wide' : ''}">
+        <div class="front${sideBySide ? '' : ' solo'}${P.newsWide ? ' wide' : ''}">
           <article class="lead pop">
             <div class="kicker">Articles · front page</div>
             <h3>${a.title}</h3>
             <p class="by">${a.by}</p><div class="genre">${readKind(a)}</div>${rt(a)}
             ${NI ? `<figure class="photo"><span class="washi sg"></span><img src="${IMG[NI.img] || NI.img}" alt="${NI.alt}"><figcaption>${a.tease}<small class="credit">Pictured: ${NI.alt}.<br>Photo: <a href="${NI.page}" target="_blank" rel="noopener">${NI.credit}</a></small></figcaption></figure>` : ""}
             <div class="cols"><p>${a.what}</p>${a.classlink ? '' : `<p><i>${a.link}</i></p>`}<p class="links">${readLinks(a)}</p></div>
-            <div class="leadmore">${a.classlink ? fc(a) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a, !(n === 12 && b && !P.newsWide))}</div></div>` : ''}</div>
-            ${n === 12 && b && !P.newsWide && a.talk ? `<aside class="article-discussion">${discussion(a)}</aside>` : ''}
-            ${n === 12 && b && !P.newsWide && b.classlink && (b.word || b.talk) ? `<aside class="article-companion"><p class="kicker">From the second article</p>${ex(b)}</aside>` : ''}
+            <div class="leadmore">${a.classlink ? fc(a) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a, !(sideBySide))}</div></div>` : ''}</div>
+            ${sideBySide && a.talk ? `<aside class="article-discussion">${discussion(a)}</aside>` : ''}
+            ${sideBySide && b.classlink && (b.word || b.talk) ? `<aside class="article-companion"><p class="kicker">From the second article</p>${ex(b)}</aside>` : ''}
           </article>
           ${b && P.newsWide ? `<article class="lead pop second">
             <div class="kicker">Articles · page two</div>
@@ -3524,12 +3527,12 @@ const REFS = {
             <div class="leadmore">${b.classlink ? fc(b) + `<div class="lm2">${ktn(b)}<div>${nums(b)}${ex(b)}</div></div>` : ''}</div>
             ${P.forecast ? `<div class="forecast"><img src="${IMG.p42}" alt=""><b>Today's forecast</b>${P.forecast}</div>` : ''}
           </article>` : ''}
-          ${b && !P.newsWide ? `<aside class="side pop">
+          ${sideBySide ? `<aside class="side pop">
             <div class="kicker">Articles · also in this edition</div>
             <h3>${b.title}</h3>
             <p class="by">${b.by}</p><div class="genre">${readKind(b)}</div>${rt(b)}
             <div class="pull">${b.tease}</div>
-            <p>${b.what}</p><p class="links">${readLinks(b)}</p>${more(b, n !== 12)}${n === 12 && b.classlink ? `<div class="article-companion-mobile">${ex(b)}</div>` : ''}
+            <p>${b.what}</p><p class="links">${readLinks(b)}</p>${more(b, !sideBySide)}${sideBySide && b.classlink ? `<div class="article-companion-mobile">${ex(b)}</div>` : ''}
             ${P.forecast ? `<div class="forecast"><img src="${IMG.p42}" alt=""><b>Today's forecast</b>${P.forecast}</div>` : ''}
           </aside>` : ''}
           ${rest.map(r => `<div class="clip pop"><div class="kicker">✂ Clipped for you</div><h3>${r.title}</h3><p class="by">${r.by}</p><div class="genre">${readKind(r)}</div>${rt(r)}<p>${r.what}</p><p class="links">${readLinks(r)}</p>${more(r)}</div>`).join('')}

@@ -139,7 +139,13 @@ img{display:block;max-width:100%}
 .news-three-part .portrait-discussion{margin-top:16px}
 .news-three-part .portrait-discussion .talk{padding-block:6px}
 .news-three-part .portrait-discussion h4{font:400 11.5px var(--type);letter-spacing:.16em;text-transform:uppercase;color:var(--fig);margin:0 0 6px}
-@media (min-width:801px){.news-three-part{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+@media (min-width:801px){.news-three-part{grid-template-columns:minmax(0,.86fr) minmax(0,.97fr) minmax(0,1.17fr);gap:24px}}
+.news-article-details{display:grid;gap:16px;margin-top:22px}
+@media (min-width:801px){
+  .news-article-details .ngrid{grid-auto-flow:column;grid-auto-columns:1fr}
+  .news-article-details .ngrid > div{border-bottom:0}
+  .news-article-details .ngrid > div + div{border-inline-start:1px solid rgba(61,42,48,.2)}
+}
 .cols{columns:2 200px;column-gap:22px;column-rule:1px solid rgba(61,42,48,.18);font-size:16px}
 .cols p{margin:0 0 .7em}
 .cols p:first-child::first-letter{font-family:var(--news-head);font-weight:700;font-size:3.3em;float:left;line-height:.8;padding:5px 7px 0 0;color:var(--fig)}
@@ -2101,20 +2107,6 @@ const PAGES = {
        "Ontario’s plan also included ending discretionary suspensions and adding anti-racism training for teachers.",
        "Without real anti-racism work, he warns, streaming will carry on in other forms."
       ],
-      "numbers": [
-       [
-        "~14",
-        "the age when students were streamed"
-       ],
-       [
-        "3",
-        "levels: academic, applied, locally developed"
-       ],
-       [
-        "2021",
-        "the fall Grade 9 de-streaming began"
-       ]
-      ],
       "word": [
        "Streaming",
        "sorting students into different levels of courses, such as academic or applied, which shapes whether they can go on to university (Carl James, in the article)."
@@ -3504,7 +3496,7 @@ const REFS = {
             <h3>${a.title}</h3>
             <p class="by">${a.by}</p><div class="genre">${readKind(a)}</div>${rt(a)}
             ${threePart ? `<div class="news-three-part"><div>${articleIntro}${ex(a, false)}</div>${articlePhoto}<div>${fc(a)}${a.talk ? `<div class="portrait-discussion">${discussion(a)}</div>` : ''}</div></div>` : `${placedPhoto}${articleIntro}`}
-            <div class="leadmore">${a.classlink ? (threePart ? '' : fc(a)) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${threePart ? '' : ex(a, !sideBySide && !underPhoto)}</div></div>` : ''}</div>
+            ${threePart ? `<div class="news-article-details">${ktn(a)}${nums(a)}</div>` : `<div class="leadmore">${a.classlink ? fc(a) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a, !sideBySide && !underPhoto)}</div></div>` : ''}</div>`}
             ${sideBySide && !underPhoto && a.talk ? `<aside class="article-discussion">${discussion(a)}</aside>` : ''}
           </article>
           ${b && P.newsWide ? `<article class="lead pop second">

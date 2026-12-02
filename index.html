@@ -455,7 +455,11 @@ img{display:block;max-width:100%}
 .jumpscene::before,.jumpscene::after{content:"";position:absolute;left:0;right:0;height:12px;background:var(--paper);z-index:1}
 .jumpscene::before{top:-1px;clip-path:polygon(0 0,100% 0,100% 40%,94% 75%,86% 35%,77% 80%,68% 30%,58% 70%,49% 25%,40% 75%,31% 35%,22% 80%,13% 30%,5% 70%,0 40%)}
 .jumpscene::after{bottom:-1px;background:var(--news);clip-path:polygon(0 100%,100% 100%,100% 50%,93% 20%,85% 65%,76% 25%,67% 70%,57% 30%,48% 75%,39% 25%,30% 65%,21% 20%,12% 70%,4% 30%,0 60%)}
-.jumpscene .inner{max-width:1040px;margin-inline:auto}
+.jumpscene .inner{max-width:1040px;margin-inline:auto;position:relative;z-index:1}
+.jumpscene .drift{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,236,200,.9) 1.4px,transparent 2.6px) 0 0/180px 120px,radial-gradient(circle,rgba(241,205,140,.7) 1.1px,transparent 2.2px) 70px 55px/180px 120px,radial-gradient(circle,rgba(232,185,193,.65) 1.3px,transparent 2.4px) 130px 25px/180px 120px}
+@media (prefers-reduced-motion:no-preference){.jumpscene{animation:jdots 30s linear infinite}.jumpscene .drift{animation:jdrift 36s linear infinite}}
+@keyframes jdots{from{background-position:0 0,0 0}to{background-position:132px 0,0 0}}
+@keyframes jdrift{from{background-position:0 0,70px 55px,130px 25px}to{background-position:360px 0,430px 55px,490px 25px}}
 .jhead{text-align:center;color:#f1cd8c;margin-bottom:26px}
 .jhead small{display:block;font-family:var(--type);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#e8b9c1}
 .jhead h2{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(30px,4vw,42px);line-height:1;margin:6px 0 0;color:#f1cd8c}
@@ -3415,7 +3419,7 @@ const REFS = {
       if (has.nook) add('sec-nook','Book club',pl(has.nook,'book','books'));
       add('sec-think','My letter to you',pl((P.think||[]).length,'question','questions'));
       if (typeof REFS !== 'undefined' && REFS[n]) add('sec-refs','Works cited',pl(REFS[n].length,'source','sources'));
-      h += `<section class="scene jumpscene" data-sec="jumps" aria-label="Chapters beyond Lesson ${n}"><div class="inner">
+      h += `<section class="scene jumpscene" data-sec="jumps" aria-label="Chapters beyond Lesson ${n}"><div class="drift" aria-hidden="true"></div><div class="inner">
         <div class="jhead"><small>follow the stars</small><h2>Beyond Lesson ${n}</h2></div>
         <div class="sky"><svg class="lines" aria-hidden="true"></svg><nav class="jumps" style="--k:${J.length}">${J.join('')}</nav></div>
       </div></section>`;

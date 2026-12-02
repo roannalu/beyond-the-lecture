@@ -163,13 +163,9 @@ img{display:block;max-width:100%}
 .wtk p b{font-family:var(--news-head);font-size:17px}
 .talk{position:relative;background:#fffdf7;border:1.5px solid var(--fig);border-radius:14px;padding:10px 14px 12px;margin-bottom:12px}
 .talk::after{content:"";position:absolute;left:26px;bottom:-11px;width:18px;height:18px;background:#fffdf7;border-right:1.5px solid var(--fig);border-bottom:1.5px solid var(--fig);rotate:45deg}
-.article-companion{margin-top:26px;padding-top:14px;border-top:3px double var(--ink)}
-.article-companion-mobile{display:none}
-@media (max-width:800px){.article-companion{display:none}.article-companion-mobile{display:block}}
 .article-discussion{clear:both;margin-top:26px;padding:14px 0 0;border-top:3px double var(--ink)}
 .article-discussion .talk{border:0;border-radius:0;background:#f3ead8;padding:6px 18px;margin:0;border-inline-start:3px solid var(--fig)}
-.article-companion .talk{padding-block:6px}
-.article-discussion .talk h4,.article-companion .talk h4{margin-bottom:3px}
+.article-discussion .talk h4{margin-bottom:3px}
 .article-discussion .talk::after{display:none}
 .talk p{margin:0;font-family:var(--hand);font-size:24px;line-height:1.1;color:var(--ink)}
 .side .fromclass,.clip .fromclass{margin-top:16px}
@@ -3496,7 +3492,7 @@ const REFS = {
       const nums = r => (r.numbers && r.numbers.length) ? `<div class="nums"><h4>By the numbers</h4><div class="ngrid n${r.numbers.length}">${r.numbers.map(([big, lab]) => `<div><b>${big}</b><span>${lab}</span></div>`).join('')}</div></div>` : '';
       const discussion = r => r.talk ? `<div class="talk"><h4>Talk about it</h4><p>${r.talk}</p></div>` : '';
       const ex = (r, includeTalk = true) => (r.word || (includeTalk && r.talk)) ? `<div class="extras">${r.word ? `<div class="wtk"><h4>Word to know</h4><p><b>${r.word[0]}</b> <i>n.</i> ${r.word[1]}</p></div>` : ''}${includeTalk ? discussion(r) : ''}</div>` : '';
-      const more = (r, includeExtras = true) => r.classlink ? fc(r) + ktn(r) + nums(r) + (includeExtras ? ex(r) : '') : why(r);
+      const more = r => r.classlink ? fc(r) + ktn(r) + nums(r) + ex(r) : why(r);
       const NI = (typeof NEWSIMG !== 'undefined' && NEWSIMG[n]) || null;
       h += `
       <section class="scene news" id="sec-news" data-sec="news"><div class="inner">
@@ -3511,7 +3507,6 @@ const REFS = {
             <div class="cols"><p>${a.what}</p>${a.classlink ? '' : `<p><i>${a.link}</i></p>`}<p class="links">${readLinks(a)}</p></div>
             <div class="leadmore">${a.classlink ? fc(a) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a, !(sideBySide))}</div></div>` : ''}</div>
             ${sideBySide && a.talk ? `<aside class="article-discussion">${discussion(a)}</aside>` : ''}
-            ${sideBySide && b.classlink && (b.word || b.talk) ? `<aside class="article-companion"><p class="kicker">From the second article</p>${ex(b)}</aside>` : ''}
           </article>
           ${b && P.newsWide ? `<article class="lead pop second">
             <div class="kicker">Articles · page two</div>
@@ -3527,7 +3522,7 @@ const REFS = {
             <h3>${b.title}</h3>
             <p class="by">${b.by}</p><div class="genre">${readKind(b)}</div>${rt(b)}
             <div class="pull">${b.tease}</div>
-            <p>${b.what}</p><p class="links">${readLinks(b)}</p>${more(b, !sideBySide)}${sideBySide && b.classlink ? `<div class="article-companion-mobile">${ex(b)}</div>` : ''}
+            <p>${b.what}</p><p class="links">${readLinks(b)}</p>${more(b)}
             ${P.forecast ? `<div class="forecast"><img src="${IMG.p42}" alt=""><b>Today's forecast</b>${P.forecast}</div>` : ''}
           </aside>` : ''}
           ${rest.map(r => `<div class="clip pop"><div class="kicker">✂ Clipped for you</div><h3>${r.title}</h3><p class="by">${r.by}</p><div class="genre">${readKind(r)}</div>${rt(r)}<p>${r.what}</p><p class="links">${readLinks(r)}</p>${more(r)}</div>`).join('')}

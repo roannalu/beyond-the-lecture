@@ -3661,12 +3661,27 @@ const REFS = {
     nook:[[16,6,130,-6,.15,'s47_14'],[74,8,90,6,.2,'s45_0'],[28,95,70,-4,.05,'s53_1'],[70,96,84,8,.05,'s47_3'],[40,90,80,-6,.05,'s53_0'],[58,88,70,6,.05,'s47_11']],
     think:[[8,12,96,-10,.2],[86,18,52,0,.25],[12,62,88,0,.2],[84,58,80,16,.3],[70,6,96,-8,.12]]
   };
+  /* taller sections get extra margin stickers so spacing stays like the original layout (desktop only) */
+  function spotsFor(sec) {
+    const base = SPOTS[sec.dataset.sec] || [];
+    if (!base.length || sec.dataset.sec === 'nook' || innerWidth < 760) return base;
+    const h = sec.getBoundingClientRect().height, extra = Math.max(0, Math.round((h - 1150) / 380));
+    const out = base.slice();
+    for (let i = 0; i < extra; i++) {
+      const left = i % 2 === 0, near = y => out.some(s => (s[0] < 50) === left && Math.abs(s[1] - y) < 8);
+      const y0 = 12 + (i + 0.5) * (78 / extra);
+      const y = [0, 9, -9, 17, -17].map(d => y0 + d).find(v => v > 6 && v < 92 && !near(v));
+      if (y === undefined) continue;
+      out.push([left ? 1.5 : 91, +y.toFixed(1), 64 + (i * 13) % 30, left ? -8 : 8, .18]);
+    }
+    return out;
+  }
   let stickers = [];
   function scatter(n) {
     stickers = [];
     let k = n * 5;
     view.querySelectorAll('[data-sec]').forEach(sec => {
-      (SPOTS[sec.dataset.sec] || []).forEach(([x, y, w, rot, sp, fixed]) => {
+      spotsFor(sec).forEach(([x, y, w, rot, sp, fixed]) => {
         const name = fixed || POOL[k++ % POOL.length]; if (!IMG[name]) return;
         const d = document.createElement('div');
         d.className = 'stk'; d.setAttribute('aria-hidden', 'true');

@@ -127,6 +127,8 @@ img{display:block;max-width:100%}
 .lead h3{font-family:var(--news-head);font-weight:700;font-size:clamp(28px,4vw,46px);line-height:1.02;margin:6px 0 8px;text-wrap:balance}
 .by{font-style:italic;font-size:15px;margin:0 0 12px}
 .lead figure{float:right;width:40%;max-width:300px;margin:4px 0 10px 20px;rotate:2deg}
+.photo-discussion{float:right;width:40%;max-width:300px;margin:4px 0 18px 20px}
+.lead .photo-discussion figure{float:none;width:100%;margin:0 0 16px}
 .lead figure img{max-height:340px;object-fit:cover;object-position:center top}
 .lead figure.landscape{float:none;width:100%;max-width:none;margin:16px 0;rotate:0}
 .lead figure.landscape img{display:block;width:100%;max-height:none;aspect-ratio:5472/3080;object-fit:contain}
@@ -569,7 +571,7 @@ footer li{word-break:break-all}
   .ear{display:none}
   .lead,.side,.clip{grid-column:1/-1}
   .side{border-left:0;padding-left:0;border-top:1px solid var(--ink);padding-top:18px}
-  .lead figure{float:none;width:70%;margin:0 auto 14px}
+  .lead figure,.photo-discussion{float:none;width:70%;margin:0 auto 14px}
   .path{display:none}
   .stop,.stop:nth-child(even){justify-self:stretch}
   .oracle{grid-template-columns:minmax(0,1fr);justify-items:center}
@@ -3479,6 +3481,8 @@ const REFS = {
       const ex = (r, includeTalk = true) => (r.word || (includeTalk && r.talk)) ? `<div class="extras">${r.word ? `<div class="wtk"><h4>Word to know</h4><p><b>${r.word[0]}</b> <i>n.</i> ${r.word[1]}</p></div>` : ''}${includeTalk ? discussion(r) : ''}</div>` : '';
       const more = r => r.classlink ? fc(r) + ktn(r) + nums(r) + ex(r) : why(r);
       const NI = (typeof NEWSIMG !== 'undefined' && NEWSIMG[n]) || null;
+      const underPhoto = n === 5 && NI && a.talk;
+      const articlePhoto = NI ? `<figure class="photo${NI.landscape ? ' landscape' : ''}"><span class="washi sg"></span><img src="${IMG[NI.img] || NI.img}" alt="${NI.alt}"><figcaption>${a.tease}<small class="credit">Pictured: ${NI.alt}.<br>Photo: <a href="${NI.page}" target="_blank" rel="noopener">${NI.credit}</a>${NI.license ? ` · <a href="${NI.license}">CC BY-SA 2.0</a>` : ''}</small></figcaption></figure>` : "";
       h += `
       <section class="scene news" id="sec-news" data-sec="news"><div class="inner">
         <div class="masthead"><div class="ear">LESSON ${n} EDITION<br>gripping reads discovered today</div><h2>The Daily Lecture</h2><div class="ear r">Price: 2 min of your attention span<br>digital copy only</div></div>
@@ -3488,10 +3492,10 @@ const REFS = {
             <div class="kicker">Articles · front page</div>
             <h3>${a.title}</h3>
             <p class="by">${a.by}</p><div class="genre">${readKind(a)}</div>${rt(a)}
-            ${NI ? `<figure class="photo${NI.landscape ? ' landscape' : ''}"><span class="washi sg"></span><img src="${IMG[NI.img] || NI.img}" alt="${NI.alt}"><figcaption>${a.tease}<small class="credit">Pictured: ${NI.alt}.<br>Photo: <a href="${NI.page}" target="_blank" rel="noopener">${NI.credit}</a>${NI.license ? ` · <a href="${NI.license}">CC BY-SA 2.0</a>` : ''}</small></figcaption></figure>` : ""}
+            ${NI ? (underPhoto ? `<div class="photo-discussion">${articlePhoto}${discussion(a)}</div>` : articlePhoto) : ""}
             <div class="cols"><p>${a.what}</p>${a.classlink ? '' : `<p><i>${a.link}</i></p>`}<p class="links">${readLinks(a)}</p></div>
-            <div class="leadmore">${a.classlink ? fc(a) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a, !(sideBySide))}</div></div>` : ''}</div>
-            ${sideBySide && a.talk ? `<aside class="article-discussion">${discussion(a)}</aside>` : ''}
+            <div class="leadmore">${a.classlink ? fc(a) + `<div class="lm2">${ktn(a)}<div>${nums(a)}${ex(a, !sideBySide && !underPhoto)}</div></div>` : ''}</div>
+            ${sideBySide && !underPhoto && a.talk ? `<aside class="article-discussion">${discussion(a)}</aside>` : ''}
           </article>
           ${b && P.newsWide ? `<article class="lead pop second">
             <div class="kicker">Articles · page two</div>
